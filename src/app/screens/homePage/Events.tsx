@@ -46,9 +46,7 @@ export default function Events() {
                 className={"events-info-frame"}
                 onClick={() => history.push(`/flights?to=${value.title}`)}
               >
-                <div className={"events-img"} style={{ background: value.color }}>
-                  <span>{value.title}</span>
-                </div>
+                <img src={value.img} className={"events-img"} alt={value.title} />
                 <Box className={"events-desc"}>
                   <div className={"event-title-speaker"}>
                     <strong>{value.title}</strong>

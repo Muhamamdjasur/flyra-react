@@ -185,13 +185,10 @@
 }
 
 .events-frame .events-img {
-  height: 220px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 42px;
-  font-weight: 800;
-  color: #ffffff;
+  display: block;
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
 }
 
 .events-frame .events-desc {
