@@ -4,6 +4,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import SwiperCore, { Autoplay, Navigation, Pagination } from "swiper";
 import { useHistory } from "react-router-dom";
 import { plans } from "../../../lib/data/plans";
+import { serverApi } from "../../../lib/config";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
@@ -47,7 +48,15 @@ export default function Events() {
                 className={"events-info-frame"}
                 onClick={() => history.push(`/flights?to=${value.title}`)}
               >
-                <img src={value.img} className={"events-img"} alt={value.title} />
+                <img
+                  src={`${serverApi}/img/destinations/${value.title.toLowerCase()}.jpg`}
+                  className={"events-img"}
+                  alt={value.title}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null; // no photo => svg drawing
+                    e.currentTarget.src = value.img;
+                  }}
+                />
                 <Box className={"events-desc"}>
                   <div className={"event-title-speaker"}>
                     <strong>{value.title}</strong>
