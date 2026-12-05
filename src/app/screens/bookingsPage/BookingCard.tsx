@@ -2,7 +2,7 @@ import React from "react";
 import { Box } from "@mui/material";
 import { Booking, Ticket } from "../../../lib/types/booking";
 import { Flight } from "../../../lib/types/flight";
-import { serverApi } from "../../../lib/config";
+import { imageUrl } from "../../../lib/config";
 import { formatDate, formatTime } from "../../../lib/time";
 
 interface BookingCardProps {
@@ -21,7 +21,7 @@ export default function BookingCard(props: BookingCardProps) {
             (ele: Flight) => ele._id === ticket.flightId
           );
           if (!flight) return null;
-          const imagePath = `${serverApi}/${flight.flightImages[0]}`;
+          const imagePath = imageUrl(flight.flightImages[0]);
           return (
             <Box key={ticket._id} className="orders-name-price">
               <img src={imagePath} className="order-dish-img" alt="" />

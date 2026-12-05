@@ -23,7 +23,7 @@ import { Member } from "../../../lib/types/member";
 import { CartItem } from "../../../lib/types/search";
 import FlightService from "../../services/FlightService";
 import MemberService from "../../services/MemberService";
-import { serverApi } from "../../../lib/config";
+import { imageUrl } from "../../../lib/config";
 import { formatDate, formatDuration, formatTime } from "../../../lib/time";
 import { toCartItem } from "./Flights";
 
@@ -83,7 +83,7 @@ export default function ChosenFlight(props: ChosenFlightProps) {
             className="swiper-area"
           >
             {chosenFlight.flightImages.map((ele: string, index: number) => {
-              const imagePath = `${serverApi}/${ele}`;
+              const imagePath = imageUrl(ele);
               return (
                 <SwiperSlide key={index}>
                   <img className="slider-image" src={imagePath} alt="" />

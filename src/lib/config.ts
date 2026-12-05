@@ -1,5 +1,9 @@
 export const serverApi: string = `${process.env.REACT_APP_API_URL}`;
 
+/** "uploads/flights/x.jpg" => backend url, "https://..." (a photo on the web) => as it is **/
+export const imageUrl = (path: string = ""): string =>
+  path.startsWith("http") ? path : `${serverApi}/${path}`;
+
 /** the same rules as in the backend **/
 export const SERVICE_FEE = 5;
 export const FREE_FEE_AMOUNT = 100;

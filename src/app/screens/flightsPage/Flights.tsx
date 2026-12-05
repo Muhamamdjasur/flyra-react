@@ -22,7 +22,7 @@ import { Flight, FlightCities, FlightInquiry } from "../../../lib/types/flight";
 import { FlightCollection } from "../../../lib/enums/flight.enum";
 import { CartItem } from "../../../lib/types/search";
 import FlightService from "../../services/FlightService";
-import { serverApi } from "../../../lib/config";
+import { imageUrl } from "../../../lib/config";
 import { formatDate, formatDuration, formatTime } from "../../../lib/time";
 
 /** REDUX SLICE & SELECTOR **/
@@ -265,7 +265,7 @@ export default function Flights(props: FlightsProps) {
             <Stack className={"product-wrapper"}>
               {flights.length !== 0 ? (
                 flights.map((flight: Flight) => {
-                  const imagePath = `${serverApi}/${flight.flightImages[0]}`;
+                  const imagePath = imageUrl(flight.flightImages[0]);
                   const soldOut = flight.flightLeftSeats === 0;
                   return (
                     <Stack

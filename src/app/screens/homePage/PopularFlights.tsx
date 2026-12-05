@@ -13,7 +13,7 @@ import { createSelector } from "reselect";
 import { useHistory } from "react-router-dom";
 import { retrievePopularFlights } from "./selector";
 import { Flight } from "../../../lib/types/flight";
-import { serverApi } from "../../../lib/config";
+import { imageUrl } from "../../../lib/config";
 import { formatDate } from "../../../lib/time";
 
 /** REDUX SLICE & SELECTOR **/
@@ -35,7 +35,7 @@ export default function PopularFlights() {
           <Stack className="cards-frame">
             {popularFlights.length !== 0 ? (
               popularFlights.map((flight: Flight) => {
-                const imagePath = `${serverApi}/${flight.flightImages[0]}`;
+                const imagePath = imageUrl(flight.flightImages[0]);
                 return (
                   <CssVarsProvider key={flight._id}>
                     <Card

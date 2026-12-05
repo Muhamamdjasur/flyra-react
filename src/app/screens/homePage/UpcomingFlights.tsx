@@ -12,7 +12,7 @@ import { useHistory } from "react-router-dom";
 import Divider from "../../components/divider";
 import { retrieveUpcomingFlights } from "./selector";
 import { Flight } from "../../../lib/types/flight";
-import { serverApi } from "../../../lib/config";
+import { imageUrl } from "../../../lib/config";
 import { formatDate, formatTime } from "../../../lib/time";
 
 /** REDUX SLICE & SELECTOR **/
@@ -34,7 +34,7 @@ export default function UpcomingFlights() {
             <CssVarsProvider>
               {upcomingFlights.length !== 0 ? (
                 upcomingFlights.map((flight: Flight) => {
-                  const imagePath = `${serverApi}/${flight.flightImages[0]}`;
+                  const imagePath = imageUrl(flight.flightImages[0]);
                   return (
                     <Card
                       key={flight._id}
