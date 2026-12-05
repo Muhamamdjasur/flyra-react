@@ -1,0 +1,15 @@
+export const serverApi: string = `${process.env.REACT_APP_API_URL}`;
+
+/** the same rules as in the backend **/
+export const SERVICE_FEE = 5;
+export const FREE_FEE_AMOUNT = 100;
+export const MAX_TICKETS = 9;
+export const TIME_ZONE = "Asia/Seoul";
+
+export const Messages = {
+  error1: "Something went wrong!",
+  error2: "Please login first!",
+  error3: "Please fulfill all inputs!",
+  error4: "Message is empty!",
+  error5: "Only images with jpeg, jpg, png format allowed!",
+};
