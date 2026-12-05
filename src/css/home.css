@@ -1,0 +1,234 @@
+/** STATISTICS **/
+.static-frame {
+  padding: 50px 0;
+  background: #ffffff;
+}
+
+.static-frame .info {
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.static-frame .static-box {
+  align-items: center;
+}
+
+.static-frame .static-num {
+  font-size: 44px;
+  font-weight: 800;
+  color: #1c7ed6;
+}
+
+.static-frame .static-text {
+  font-size: 18px;
+  color: #5b6b82;
+}
+
+/** POPULAR FLIGHTS **/
+.popular-flights-frame,
+.upcoming-flights-frame,
+.active-users-frame {
+  padding: 80px 0;
+}
+
+.homepage .cards-frame {
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.popular-flights-frame .card {
+  width: 280px;
+  min-height: 380px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.popular-flights-frame .card:hover,
+.upcoming-flights-frame .card:hover {
+  transform: translateY(-6px);
+}
+
+.popular-flights-frame .card-cover {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 60%);
+}
+
+/** DEPARTING SOON **/
+.upcoming-flights-frame {
+  background: #ffffff;
+}
+
+.upcoming-flights-frame .card {
+  position: relative;
+  width: 280px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.upcoming-flights-frame .flight-detail .info {
+  width: 100%;
+  gap: 6px;
+  padding: 10px 0;
+}
+
+.upcoming-flights-frame .title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.upcoming-flights-frame .price {
+  margin-left: 12px;
+  font-weight: 700;
+  color: #1c7ed6;
+}
+
+.upcoming-flights-frame .time,
+.upcoming-flights-frame .views {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #5b6b82;
+}
+
+/** ADVERTISEMENT **/
+.ads-frame {
+  padding: 90px 0;
+  color: #ffffff;
+  background: linear-gradient(120deg, #0b2a4a 0%, #1c7ed6 100%);
+}
+
+.ads-frame .ads-content {
+  text-align: center;
+}
+
+.ads-frame .ads-title {
+  font-size: 44px;
+  font-weight: 800;
+}
+
+.ads-frame .ads-text {
+  margin: 16px 0 30px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.ads-frame .ads-button {
+  color: #0b2a4a;
+  background: #ffffff;
+}
+
+.ads-frame .ads-button:hover {
+  background: #e8f4ff;
+}
+
+/** TOP TRAVELERS **/
+.active-users-frame .user-card {
+  width: 220px;
+  align-items: center;
+}
+
+.active-users-frame .user-card img {
+  object-fit: cover;
+}
+
+.active-users-frame .user-name {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.active-users-frame .user-points {
+  color: #1c7ed6;
+}
+
+/** DESTINATIONS **/
+.events-frame {
+  padding: 80px 0 100px;
+  background: #ffffff;
+}
+
+.events-frame .events-text {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.events-frame .events-info-frame {
+  width: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 28px rgba(11, 42, 74, 0.12);
+  background: #ffffff;
+}
+
+.events-frame .events-img {
+  height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 42px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.events-frame .events-desc {
+  padding: 18px 22px;
+}
+
+.events-frame .event-title-speaker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 20px;
+}
+
+.events-frame .event-organizator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #5b6b82;
+}
+
+.events-frame .event-organizator p,
+.events-frame .text-desc {
+  margin: 0;
+}
+
+.events-frame .text-desc {
+  margin-top: 10px;
+  color: #5b6b82;
+}
+
+.events-frame .bott-info {
+  display: flex;
+  gap: 24px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+
+.events-frame .bott-info-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.events-frame .prev-next-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.events-frame .prev-next-frame img {
+  width: 36px;
+  cursor: pointer;
+}
+
+.events-frame .dot-frame-pagination {
+  position: static;
+  width: auto !important;
+}

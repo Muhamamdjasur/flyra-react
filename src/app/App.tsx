@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, Switch, Route } from "react-router-dom";
+import HomePage from "./screens/homePage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -83,7 +84,7 @@ function App() {
 
       <Switch>
         <Route path="/">
-          <div className={"page-placeholder"} />
+          <HomePage />
         </Route>
       </Switch>
 
