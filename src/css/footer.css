@@ -12,10 +12,7 @@
 }
 
 .footer-brand .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 700;
 }
 

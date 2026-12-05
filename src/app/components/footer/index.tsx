@@ -8,7 +8,7 @@ const Footers = styled.div`
   width: 100%;
   display: flex;
   padding: 70px 0 30px;
-  background: #0b2a4a;
+  background: #15171c;
 `;
 
 export default function Footer() {
@@ -20,8 +20,8 @@ export default function Footer() {
         <Stack className={"footer-main"}>
           <Stack className={"footer-brand"}>
             <Box className={"brand"}>
-              <img width={"44px"} src={"/icons/flyra.svg"} alt="Flyra" />
               <span>Flyra</span>
+              <span className="brand-dot">.</span>
             </Box>
             <Box className={"foot-desc-txt"}>
               Flyra helps you find and book flights between Korea and Central

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e4e6ea"/>
+      <stop offset="1" stop-color="#a9aeb6"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9dce1"/>
+      <stop offset="1" stop-color="#9aa0a8"/>
+    </linearGradient>
+    <linearGradient id="engine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3f4f6"/>
+      <stop offset="1" stop-color="#8d939b"/>
+    </linearGradient>
+    <radialGradient id="shadow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#000" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="470" cy="335" rx="380" ry="14" fill="url(#shadow)"/>
+  <!-- tail -->
+  <path d="M760 150 L835 20 L880 22 L850 150 Z" fill="url(#wing)"/>
+  <path d="M790 160 L880 140 L885 160 L800 178 Z" fill="#b7bcc3"/>
+  <!-- far wing -->
+  <path d="M520 150 L640 70 L680 72 L600 155 Z" fill="#c4c8ce"/>
+  <!-- fuselage -->
+  <path d="M60 200 C60 150 120 128 210 124 L800 120 C850 120 875 140 880 165 C870 195 840 210 790 214 L180 230 C110 232 60 225 60 200 Z" fill="url(#body)" stroke="#9aa0a8" stroke-width="1.5"/>
+  <!-- upper deck -->
+  <path d="M150 128 C190 96 260 88 340 90 L430 92 L430 124 L210 124 Z" fill="url(#body)" stroke="#9aa0a8" stroke-width="1.5"/>
+  <!-- cockpit -->
+  <path d="M168 120 L190 108 L214 106 L212 118 Z" fill="#2b2f36"/>
+  <!-- windows -->
+  <g fill="#2b2f36">
+    <g id="row">
+      <rect x="250" y="152" width="7" height="11" rx="3"/><rect x="266" y="152" width="7" height="11" rx="3"/><rect x="282" y="152" width="7" height="11" rx="3"/><rect x="298" y="152" width="7" height="11" rx="3"/><rect x="314" y="152" width="7" height="11" rx="3"/><rect x="330" y="152" width="7" height="11" rx="3"/><rect x="346" y="152" width="7" height="11" rx="3"/><rect x="362" y="152" width="7" height="11" rx="3"/><rect x="378" y="152" width="7" height="11" rx="3"/><rect x="394" y="152" width="7" height="11" rx="3"/>
+    </g>
+    <use href="#row" x="190"/><use href="#row" x="350" />
+    <rect x="250" y="103" width="6" height="9" rx="3"/><rect x="266" y="103" width="6" height="9" rx="3"/><rect x="282" y="103" width="6" height="9" rx="3"/><rect x="298" y="103" width="6" height="9" rx="3"/><rect x="314" y="103" width="6" height="9" rx="3"/><rect x="330" y="103" width="6" height="9" rx="3"/><rect x="346" y="103" width="6" height="9" rx="3"/><rect x="362" y="103" width="6" height="9" rx="3"/>
+  </g>
+  <!-- doors -->
+  <rect x="225" y="148" width="14" height="30" rx="4" fill="none" stroke="#8d939b"/>
+  <rect x="580" y="146" width="14" height="30" rx="4" fill="none" stroke="#8d939b"/>
+  <!-- near wing -->
+  <path d="M430 196 L640 300 L700 300 L560 194 Z" fill="url(#wing)" stroke="#8d939b"/>
+  <!-- engines -->
+  <g>
+    <rect x="470" y="232" width="120" height="44" rx="22" fill="url(#engine)" stroke="#8d939b"/>
+    <ellipse cx="474" cy="254" rx="10" ry="21" fill="#3a3f47"/>
+    <rect x="560" y="268" width="110" height="40" rx="20" fill="url(#engine)" stroke="#8d939b"/>
+    <ellipse cx="564" cy="288" rx="9" ry="19" fill="#3a3f47"/>
+  </g>
+  <!-- landing gear -->
+  <g stroke="#4b5058" stroke-width="5">
+    <line x1="210" y1="228" x2="210" y2="300"/>
+    <line x1="520" y1="220" x2="520" y2="300"/>
+    <line x1="560" y1="218" x2="560" y2="300"/>
+  </g>
+  <g fill="#23262b">
+    <circle cx="210" cy="312" r="13"/>
+    <circle cx="510" cy="312" r="14"/><circle cx="540" cy="312" r="14"/>
+    <circle cx="570" cy="312" r="14"/>
+  </g>
+</svg>

@@ -2,6 +2,7 @@
 .static-frame {
   padding: 50px 0;
   background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 .static-frame .info {
@@ -17,12 +18,12 @@
 .static-frame .static-num {
   font-size: 44px;
   font-weight: 800;
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 .static-frame .static-text {
   font-size: 18px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 /** POPULAR FLIGHTS **/
@@ -30,6 +31,11 @@
 .upcoming-flights-frame,
 .active-users-frame {
   padding: 80px 0;
+}
+
+.homepage .category-title {
+  font-weight: 800;
+  letter-spacing: -1px;
 }
 
 .homepage .cards-frame {
@@ -41,7 +47,8 @@
 }
 
 .popular-flights-frame .card {
-  width: 280px;
+  border-radius: 26px;
+  width: 260px;
   min-height: 380px;
   cursor: pointer;
   transition: transform 0.2s;
@@ -50,6 +57,11 @@
 .popular-flights-frame .card:hover,
 .upcoming-flights-frame .card:hover {
   transform: translateY(-6px);
+}
+
+.popular-flights-frame .card,
+.upcoming-flights-frame .card img {
+  background-color: #d9dce2;
 }
 
 .popular-flights-frame .card-cover {
@@ -61,9 +73,15 @@
   background: #ffffff;
 }
 
+.upcoming-flights-frame .card,
+.active-users-frame .user-card {
+  border-radius: 22px;
+  overflow: hidden;
+}
+
 .upcoming-flights-frame .card {
   position: relative;
-  width: 280px;
+  width: 260px;
   cursor: pointer;
   transition: transform 0.2s;
 }
@@ -82,7 +100,7 @@
 .upcoming-flights-frame .price {
   margin-left: 12px;
   font-weight: 700;
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 .upcoming-flights-frame .time,
@@ -90,14 +108,16 @@
   display: flex;
   align-items: center;
   font-size: 14px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 /** ADVERTISEMENT **/
 .ads-frame {
+  margin: 0 24px;
   padding: 90px 0;
+  border-radius: 40px;
   color: #ffffff;
-  background: linear-gradient(120deg, #0b2a4a 0%, #1c7ed6 100%);
+  background: linear-gradient(120deg, #15171c 0%, #4a5cf7 100%);
 }
 
 .ads-frame .ads-content {
@@ -116,7 +136,7 @@
 }
 
 .ads-frame .ads-button {
-  color: #0b2a4a;
+  color: #15171c;
   background: #ffffff;
 }
 
@@ -140,11 +160,12 @@
 }
 
 .active-users-frame .user-points {
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 /** DESTINATIONS **/
 .events-frame {
+  overflow: hidden;
   padding: 80px 0 100px;
   background: #ffffff;
 }
@@ -156,10 +177,10 @@
 
 .events-frame .events-info-frame {
   width: 420px;
-  border-radius: 16px;
+  border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
-  box-shadow: 0 8px 28px rgba(11, 42, 74, 0.12);
+  box-shadow: 0 8px 28px rgba(17, 24, 39, 0.08);
   background: #ffffff;
 }
 
@@ -184,12 +205,18 @@
   font-size: 20px;
 }
 
+.events-frame .event-organizator img,
+.events-frame .bott-info-main img {
+  width: 18px;
+  height: 18px;
+}
+
 .events-frame .event-organizator {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 14px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .events-frame .event-organizator p,
@@ -199,7 +226,7 @@
 
 .events-frame .text-desc {
   margin-top: 10px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .events-frame .bott-info {

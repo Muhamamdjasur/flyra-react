@@ -18,7 +18,7 @@ const ModalImg = styled.div`
   justify-content: center;
   align-items: center;
   color: #ffffff;
-  background: linear-gradient(160deg, #0b2a4a 0%, #1c7ed6 100%);
+  background: linear-gradient(160deg, #15171c 0%, #4a5cf7 100%);
   font-size: 22px;
   font-weight: 600;
 
@@ -30,7 +30,7 @@ const ModalImg = styled.div`
 const paperSx = {
   bgcolor: "background.paper",
   boxShadow: 24,
-  borderRadius: "14px",
+  borderRadius: "24px",
   p: 2,
   width: "720px",
   maxWidth: "95vw",

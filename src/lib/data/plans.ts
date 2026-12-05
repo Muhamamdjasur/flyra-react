@@ -6,7 +6,7 @@ export const plans = [
     author: "Flyra Travel",
     date: "From $480",
     location: "Uzbekistan",
-    color: "linear-gradient(135deg, #1c7ed6 0%, #22b8cf 100%)",
+    color: "linear-gradient(135deg, #4a5cf7 0%, #8ea2ff 100%)",
   },
   {
     title: "Tokyo",
@@ -14,7 +14,7 @@ export const plans = [
     author: "Flyra Travel",
     date: "From $210",
     location: "Japan",
-    color: "linear-gradient(135deg, #e64980 0%, #f59f00 100%)",
+    color: "linear-gradient(135deg, #15171c 0%, #4a5cf7 100%)",
   },
   {
     title: "Jeju",
@@ -22,7 +22,7 @@ export const plans = [
     author: "Flyra Travel",
     date: "From $60",
     location: "South Korea",
-    color: "linear-gradient(135deg, #12b886 0%, #82c91e 100%)",
+    color: "linear-gradient(135deg, #6b7280 0%, #c7ccd4 100%)",
   },
   {
     title: "Samarkand",
@@ -30,6 +30,6 @@ export const plans = [
     author: "Flyra Travel",
     date: "From $40",
     location: "Uzbekistan",
-    color: "linear-gradient(135deg, #7048e8 0%, #1c7ed6 100%)",
+    color: "linear-gradient(135deg, #4a5cf7 0%, #15171c 100%)",
   },
 ];

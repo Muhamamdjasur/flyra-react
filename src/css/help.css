@@ -6,15 +6,15 @@
 .help-page .help-main-content {
   margin-top: 20px;
   padding: 10px;
-  border-radius: 16px;
+  border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
 }
 
 .help-page .rules-frame p {
   padding: 14px 0;
   margin: 0;
-  border-bottom: 1px solid #edf1f6;
+  border-bottom: 1px solid #eceef2;
 }
 
 .help-page .accordion-menu {
@@ -45,7 +45,7 @@
 .help-page .admin-input-box input,
 .help-page .admin-input-box textarea {
   padding: 12px;
-  border: 1px solid #dde3ea;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   font-family: inherit;
 }

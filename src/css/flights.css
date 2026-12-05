@@ -75,11 +75,11 @@
 
 .flights .product-card {
   width: 250px;
-  border-radius: 14px;
+  border-radius: 22px;
   overflow: hidden;
   cursor: pointer;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
   transition: transform 0.2s;
 }
 
@@ -90,6 +90,7 @@
 .flights .product-img {
   position: relative;
   height: 170px;
+  background-color: #e5e7eb;
   background-size: cover;
   background-position: center;
 }
@@ -101,7 +102,7 @@
   min-width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: rgba(11, 42, 74, 0.85);
+  background: rgba(21, 23, 28, 0.8);
 }
 
 .flights .shop-btn {
@@ -131,7 +132,7 @@
 .flights .flight-time,
 .flights .flight-airline {
   font-size: 13px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .flights .flight-bottom {
@@ -144,7 +145,7 @@
 .flights .flight-price {
   font-size: 22px;
   font-weight: 700;
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 .flights .flight-seats {
@@ -173,7 +174,7 @@
   text-align: center;
   font-size: 34px;
   font-weight: 700;
-  color: #0b2a4a;
+  color: #15171c;
 }
 
 .chosen-product .product-container {
@@ -189,7 +190,8 @@
   width: 100%;
   height: 460px;
   object-fit: cover;
-  border-radius: 16px;
+  background: #e5e7eb;
+  border-radius: 24px;
 }
 
 .chosen-product .chosen-product-info {
@@ -201,9 +203,9 @@
   flex-direction: column;
   gap: 10px;
   padding: 28px;
-  border-radius: 16px;
+  border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
 }
 
 .chosen-product .product-name {
@@ -211,7 +213,7 @@
 }
 
 .chosen-product .resto-name {
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .chosen-product .time-box {
@@ -221,7 +223,7 @@
   margin: 14px 0;
   padding: 16px;
   border-radius: 12px;
-  background: #f4f8fc;
+  background: #f3f4f7;
 }
 
 .chosen-product .time-box > div {
@@ -236,12 +238,12 @@
 
 .chosen-product .time-box span {
   font-size: 13px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .chosen-product .time-box .duration {
   font-weight: 600;
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 .chosen-product .rating-box {
@@ -264,7 +266,7 @@
 .chosen-product .time-note {
   margin: 0;
   font-size: 13px;
-  color: #7b8aa0;
+  color: #9ca3af;
 }
 
 .chosen-product .button-box {
@@ -274,4 +276,18 @@
 .chosen-product .button-box button {
   width: 100%;
   height: 50px;
+}
+
+.flights .category-title {
+  text-align: left;
+}
+
+.flights .search-box .text-field fieldset,
+.flights .route-field fieldset {
+  border-radius: 18px;
+}
+
+.flights .search-box .text-field,
+.flights .route-field {
+  border-radius: 18px;
 }

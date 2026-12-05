@@ -1,6 +1,18 @@
+:root {
+  --ink: #15171c;
+  --muted: #6b7280;
+  --blue: #4a5cf7;
+  --line: #e5e7eb;
+  --soft: #f3f4f7;
+  --card-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+}
+
 body {
   margin: 0;
-  font-family: "Poppins", "Inter", Arial, sans-serif;
+  font-family: "Urbanist", "Inter", Arial, sans-serif;
+  color: var(--ink);
+  background: #eef0f4;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

@@ -40,8 +40,8 @@ export default function NavMenu(props: NavbarProps) {
     <Stack className="menu">
       <Box>
         <NavLink to="/" className={"brand"}>
-          <img className="brand-logo" src="/icons/flyra.svg" alt="Flyra" />
           <span>Flyra</span>
+          <span className="brand-dot">.</span>
         </NavLink>
       </Box>
       <Stack className="links">
@@ -89,7 +89,7 @@ export default function NavMenu(props: NavbarProps) {
               className="login-button"
               onClick={() => setLoginOpen(true)}
             >
-              Login
+              Sign In
             </Button>
           </Box>
         ) : (
@@ -101,7 +101,6 @@ export default function NavMenu(props: NavbarProps) {
                 : "/icons/default-user.svg"
             }
             alt="me"
-            aria-haspopup={"true"}
             onClick={handleLogoutClick}
           />
         )}

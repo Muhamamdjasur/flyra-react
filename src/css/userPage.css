@@ -11,9 +11,9 @@
 .user-page .my-page-left {
   flex: 1;
   padding: 30px;
-  border-radius: 16px;
+  border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
 }
 
 .user-page .menu-name {
@@ -30,26 +30,26 @@
   flex-direction: column;
   align-items: center;
   padding: 30px;
-  border-radius: 16px;
+  border-radius: 24px;
   background: #ffffff;
-  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+  box-shadow: 0 6px 20px rgba(17, 24, 39, 0.06);
 }
 
 .user-page .order-user-address {
   margin-top: 6px;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .user-page .user-media-box {
   display: flex;
   gap: 14px;
   margin-top: 18px;
-  color: #1c7ed6;
+  color: #4a5cf7;
 }
 
 .user-page .user-desc {
   text-align: center;
-  color: #5b6b82;
+  color: #6b7280;
 }
 
 .settings .member-media-frame {
@@ -69,7 +69,7 @@
 .settings .media-change-box p {
   margin: 4px 0 10px;
   font-size: 13px;
-  color: #7b8aa0;
+  color: #9ca3af;
 }
 
 .settings .input-frame {
@@ -93,7 +93,7 @@
 .settings .spec-input,
 .settings .spec-textarea {
   padding: 12px;
-  border: 1px solid #dde3ea;
+  border: 1px solid #e5e7eb;
   border-radius: 8px;
   font-family: inherit;
   font-size: 15px;

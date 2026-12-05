@@ -50,6 +50,7 @@ const inquiryFromUrl = (search: string): FlightInquiry => {
     flightFrom: query.get("from") ?? "",
     flightTo: query.get("to") ?? "",
     date: query.get("date") ?? "",
+    flightCollection: (query.get("collection") as FlightCollection) || undefined,
     search: "",
   };
 };
