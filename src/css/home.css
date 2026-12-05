@@ -256,3 +256,10 @@
   position: static;
   width: auto !important;
 }
+
+/* flex children are as wide as their content by default: keep the slider inside the page */
+.events-frame .events-main,
+.events-frame .events-info {
+  width: 100%;
+  min-width: 0;
+}

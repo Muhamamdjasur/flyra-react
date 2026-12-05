@@ -26,6 +26,7 @@ export default function Events() {
           centeredSlides={true}
           spaceBetween={30}
           loop={true}
+          loopedSlides={plans.length}
           navigation={{
             nextEl: ".events-next",
             prevEl: ".events-prev",
