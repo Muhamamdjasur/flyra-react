@@ -1,0 +1,55 @@
+/** HELP **/
+.help-page {
+  padding: 60px 0 100px;
+}
+
+.help-page .help-main-content {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(11, 42, 74, 0.08);
+}
+
+.help-page .rules-frame p {
+  padding: 14px 0;
+  margin: 0;
+  border-bottom: 1px solid #edf1f6;
+}
+
+.help-page .accordion-menu {
+  gap: 10px;
+}
+
+.help-page .admin-letter-box {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.help-page .admin-letter-frame span {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.help-page .admin-input-box {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+}
+
+.help-page .admin-input-box label {
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.help-page .admin-input-box input,
+.help-page .admin-input-box textarea {
+  padding: 12px;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.help-page .admin-input-box textarea {
+  min-height: 140px;
+}

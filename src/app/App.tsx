@@ -2,6 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useLocation, Switch, Route } from "react-router-dom";
 import HomePage from "./screens/homePage";
 import FlightsPage from "./screens/flightsPage";
+import BookingsPage from "./screens/bookingsPage";
+import UserPage from "./screens/userPage";
+import HelpPage from "./screens/helpPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -86,6 +89,15 @@ function App() {
       <Switch>
         <Route path="/flights">
           <FlightsPage onAdd={onAdd} />
+        </Route>
+        <Route path="/bookings">
+          <BookingsPage />
+        </Route>
+        <Route path="/member-page">
+          <UserPage />
+        </Route>
+        <Route path="/help">
+          <HelpPage />
         </Route>
         <Route path="/">
           <HomePage />
