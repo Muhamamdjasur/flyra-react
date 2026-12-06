@@ -267,3 +267,8 @@
   color: #e11d48;
   border-bottom: none;
 }
+
+/* the Autocomplete box already has the padding */
+.search-form .MuiAutocomplete-root .MuiInputLabel-root {
+  left: 0;
+}

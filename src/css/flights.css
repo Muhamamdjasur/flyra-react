@@ -306,3 +306,31 @@
 .flights .route-field {
   border-radius: 18px;
 }
+
+/** ROUND TRIP **/
+.flights .trip-type-section {
+  width: 100%;
+  flex-direction: row;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.flights .trip-type-section .pill {
+  background: #ffffff;
+}
+
+.flights .trip-type-section .pill.active {
+  background: var(--blue);
+}
+
+.flights .trip-banner {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  color: #3446e0;
+  background: #eef0ff;
+}

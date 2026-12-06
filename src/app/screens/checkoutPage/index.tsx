@@ -10,7 +10,13 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
-import { Link, Redirect, useHistory, useParams } from "react-router-dom";
+import {
+  Link,
+  Redirect,
+  useHistory,
+  useLocation,
+  useParams,
+} from "react-router-dom";
 import PassengerForm from "./PassengerForm";
 import CheckoutSteps from "../../components/checkout/CheckoutSteps";
 import { Flight } from "../../../lib/types/flight";
@@ -55,9 +61,12 @@ const checkPassenger = (passenger: PassengerInput): string | null => {
 
 export default function CheckoutPage() {
   const { flightId } = useParams<{ flightId: string }>();
+  const location = useLocation();
+  const returnId = new URLSearchParams(location.search).get("return");
   const { authMember, setBookingBuilder } = useGlobals();
   const history = useHistory();
-  const [flight, setFlight] = useState<Flight | null>(null);
+  /** one flight, or two for a round trip: [departure, return] **/
+  const [trip, setTrip] = useState<Flight[] | null>(null);
   const [notFound, setNotFound] = useState<boolean>(false);
   const [passengers, setPassengers] = useState<PassengerInput[]>([
     emptyPassenger(),
@@ -70,11 +79,18 @@ export default function CheckoutPage() {
 
   useEffect(() => {
     const service = new FlightService();
-    service
-      .getFlight(flightId)
-      .then((data) => setFlight(data))
+    const ids = returnId ? [flightId, returnId] : [flightId];
+    Promise.all(ids.map((id) => service.getFlight(id)))
+      .then((data) => {
+        // the return flight must leave after the departure flight lands
+        const wrongOrder =
+          data.length === 2 &&
+          new Date(data[1].departureAt) <= new Date(data[0].arrivalAt);
+        if (wrongOrder) setNotFound(true);
+        else setTrip(data);
+      })
       .catch(() => setNotFound(true));
-  }, [flightId]);
+  }, [flightId, returnId]);
 
   if (!authMember) return <Redirect to="/" />;
 
@@ -92,14 +108,21 @@ export default function CheckoutPage() {
       </div>
     );
 
-  if (!flight) return <Box className={"no-data"}>Loading flight...</Box>;
+  if (!trip) return <Box className={"no-data"}>Loading flight...</Box>;
 
-  const maxPassengers = Math.min(MAX_TICKETS, flight.flightLeftSeats);
-  const bookable = maxPassengers > 0 && !isDeparted(flight.departureAt);
-  const ticketsPrice = flight.flightPrice * passengers.length;
+  const round = trip.length === 2;
+  const maxPassengers = Math.min(
+    MAX_TICKETS,
+    ...trip.map((ele) => ele.flightLeftSeats)
+  );
+  const bookable =
+    maxPassengers > 0 && trip.every((ele) => !isDeparted(ele.departureAt));
+  const ticketsPrice =
+    trip.reduce((a, c) => a + c.flightPrice, 0) * passengers.length;
   const serviceFee = ticketsPrice < FREE_FEE_AMOUNT ? SERVICE_FEE : 0;
-  const international =
-    flight.flightCollection === FlightCollection.INTERNATIONAL;
+  const international = trip.some(
+    (ele) => ele.flightCollection === FlightCollection.INTERNATIONAL
+  );
 
   /** HANDLERS **/
   const passengerCountHandler = (count: number) => {
@@ -128,13 +151,12 @@ export default function CheckoutPage() {
       const input: BookingInput = {
         contactEmail: contactEmail,
         contactPhone: contactPhone,
-        items: [
-          {
-            flightId: flight._id,
-            itemQuantity: passengers.length,
-            passengers: passengers,
-          },
-        ],
+        // the same passengers fly every flight of the trip
+        items: trip.map((ele) => ({
+          flightId: ele._id,
+          itemQuantity: passengers.length,
+          passengers: passengers,
+        })),
       };
 
       setLoading(true);
@@ -159,6 +181,7 @@ export default function CheckoutPage() {
         <Box className={"checkout-title"}>Passenger details</Box>
         <p className={"checkout-subtitle"}>
           Write the details exactly as in each passenger's passport.
+          {round ? " The same passengers fly both ways." : ""}
         </p>
         <Stack
           direction="row"
@@ -168,24 +191,36 @@ export default function CheckoutPage() {
           {/* LEFT SIDE */}
           <Stack className={"checkout-left"}>
             <Box className={"checkout-flight"}>
-              <Box className={"flight-head"}>
-                <img src={imageUrl(flight.flightImages[0])} alt="" />
-                <Box className={"flight-head-info"}>
-                  <strong>
-                    {flight.flightNumber} {flight.flightFrom} →{" "}
-                    {flight.flightTo}
-                  </strong>
-                  <span>
-                    {formatDate(flight.departureAt)},{" "}
-                    {formatTime(flight.departureAt)} –{" "}
-                    {formatTime(flight.arrivalAt)} (
-                    {formatDuration(flight.departureAt, flight.arrivalAt)}) ·{" "}
-                    {flight.flightClass}
-                    {international
-                      ? " · passport valid 6 months after the flight"
-                      : ""}
-                  </span>
+              {trip.map((flight: Flight, index: number) => (
+                <Box key={flight._id} className={"flight-head"}>
+                  <img src={imageUrl(flight.flightImages[0])} alt="" />
+                  <Box className={"flight-head-info"}>
+                    {round && (
+                      <span className={"trip-label"}>
+                        {index === 0 ? "Departure" : "Return"}
+                      </span>
+                    )}
+                    <strong>
+                      {flight.flightNumber} {flight.flightFrom} →{" "}
+                      {flight.flightTo}
+                    </strong>
+                    <span>
+                      {formatDate(flight.departureAt)},{" "}
+                      {formatTime(flight.departureAt)} –{" "}
+                      {formatTime(flight.arrivalAt)} (
+                      {formatDuration(flight.departureAt, flight.arrivalAt)}) ·{" "}
+                      {flight.flightClass}
+                    </span>
+                  </Box>
                 </Box>
+              ))}
+
+              <Box className={"passenger-count-row"}>
+                <span>
+                  {international
+                    ? "International trip: passports must be valid 6 months after the flight."
+                    : "Domestic trip: passports must be valid on the flight day."}
+                </span>
                 <Box className={"passenger-count"}>
                   <span>Passengers</span>
                   <IconButton
@@ -207,6 +242,7 @@ export default function CheckoutPage() {
                   </IconButton>
                 </Box>
               </Box>
+
               {passengers.map((passenger, index) => (
                 <PassengerForm
                   key={index}
@@ -241,18 +277,22 @@ export default function CheckoutPage() {
           {/* RIGHT SIDE */}
           <Stack className={"checkout-right"}>
             <Box className={"summary-box"}>
-              <Box className={"passenger-title"}>Summary</Box>
-              <Box className={"summary-row"}>
-                <span>
-                  {flight.flightFrom} → {flight.flightTo}
-                </span>
-                <span>
-                  ${flight.flightPrice} x {passengers.length}
-                </span>
+              <Box className={"passenger-title"}>
+                {round ? "Round trip" : "One way"}
               </Box>
+              {trip.map((flight: Flight) => (
+                <Box key={flight._id} className={"summary-row"}>
+                  <span>
+                    {flight.flightFrom} → {flight.flightTo}
+                  </span>
+                  <span>
+                    ${flight.flightPrice} x {passengers.length}
+                  </span>
+                </Box>
+              ))}
               <Box className={"summary-row"}>
                 <span>Baggage</span>
-                <span>{flight.flightBaggage} kg</span>
+                <span>{trip[0].flightBaggage} kg</span>
               </Box>
               <Box className={"summary-row"}>
                 <span>Service fee</span>
@@ -263,8 +303,8 @@ export default function CheckoutPage() {
                 <span>${ticketsPrice + serviceFee}</span>
               </Box>
               <p className={"checkout-note"}>
-                Seats are held for {PAYMENT_MINUTES} minutes. Pay on the
-                Bookings page to get your e-tickets.
+                Next step is payment. Seats are held for {PAYMENT_MINUTES}{" "}
+                minutes.
               </p>
               <Button
                 variant="contained"
@@ -278,7 +318,7 @@ export default function CheckoutPage() {
                   ? "Not available"
                   : loading
                   ? "Booking..."
-                  : "Book now"}
+                  : "Continue to payment"}
               </Button>
             </Box>
           </Stack>

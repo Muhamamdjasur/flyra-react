@@ -28,8 +28,10 @@ import { retrieveFlights } from "./selector";
 import { Flight, FlightCities, FlightInquiry } from "../../../lib/types/flight";
 import { FlightCollection } from "../../../lib/enums/flight.enum";
 import LikeButton from "../../components/like/LikeButton";
+import { useGlobals } from "../../hooks/useGlobal";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import FlightService from "../../services/FlightService";
-import { imageUrl } from "../../../lib/config";
+import { imageUrl, Messages } from "../../../lib/config";
 import { formatDate, formatDuration, formatTime } from "../../../lib/time";
 
 /** REDUX SLICE & SELECTOR **/
@@ -63,14 +65,29 @@ const inquiryFromUrl = (search: string): FlightInquiry => {
   };
 };
 
+type TripType = "oneway" | "round";
+
 export default function Flights() {
   const { setFlights } = actionDispatch(useDispatch());
   const { flights } = useSelector(flightsRetriever);
+  const { authMember } = useGlobals();
   const location = useLocation();
   const history = useHistory();
   const [flightSearch, setFlightSearch] = useState<FlightInquiry>(
     inquiryFromUrl(location.search)
   );
+  /** ROUND TRIP: step 1 departure flight, step 2 return flight **/
+  const [tripType, setTripType] = useState<TripType>(
+    new URLSearchParams(location.search).get("trip") === "round"
+      ? "round"
+      : "oneway"
+  );
+  const [returnDate, setReturnDate] = useState<string>(
+    new URLSearchParams(location.search).get("return") ?? ""
+  );
+  const [outbound, setOutbound] = useState<Flight | null>(null);
+  const round = tripType === "round";
+  const choosingReturn = round && outbound !== null;
   const [searchText, setSearchText] = useState<string>("");
   const [cities, setCities] = useState<FlightCities>({ from: [], to: [] });
 
@@ -84,18 +101,42 @@ export default function Flights() {
 
   /** a new search from the home page **/
   useEffect(() => {
+    const query = new URLSearchParams(location.search);
     setFlightSearch(inquiryFromUrl(location.search));
+    setTripType(query.get("trip") === "round" ? "round" : "oneway");
+    setReturnDate(query.get("return") ?? "");
+    setOutbound(null);
     setSearchText("");
   }, [location.search]);
 
   useEffect(() => {
+    // step 2 of a round trip: the same way back on the return day
+    const inquiry: FlightInquiry = choosingReturn
+      ? {
+          ...flightSearch,
+          flightFrom: outbound.flightTo,
+          flightTo: outbound.flightFrom,
+          date: returnDate,
+          search: "",
+        }
+      : flightSearch;
+
     const flight = new FlightService();
     flight
-      .getFlights(flightSearch)
-      .then((data) => setFlights(data))
+      .getFlights(inquiry)
+      .then((data) =>
+        setFlights(
+          choosingReturn
+            ? data.filter(
+                (ele) =>
+                  new Date(ele.departureAt) > new Date(outbound.arrivalAt)
+              )
+            : data
+        )
+      )
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flightSearch]);
+  }, [flightSearch, outbound, returnDate]);
 
   useEffect(() => {
     if (searchText === "" && flightSearch.search)
@@ -105,7 +146,14 @@ export default function Flights() {
 
   /** HANDLERS **/
   const changeSearch = (change: Partial<FlightInquiry>) => {
+    setOutbound(null); // a new search starts the round trip again
     setFlightSearch({ ...flightSearch, page: 1, ...change });
+  };
+
+  const tripTypeHandler = (next: TripType) => {
+    setTripType(next);
+    setOutbound(null);
+    if (next === "oneway") setReturnDate("");
   };
 
   const searchCollectionHandler = (collection?: FlightCollection) => {
@@ -129,8 +177,22 @@ export default function Flights() {
     setFlightSearch({ ...flightSearch, page: value });
   };
 
-  const chooseFlightHandler = (id: string) => {
-    history.push(`/flights/${id}`);
+  const chooseFlightHandler = (flight: Flight) => {
+    if (!round) {
+      history.push(`/flights/${flight._id}`);
+      return;
+    }
+    if (!outbound) {
+      setOutbound(flight); // step 2: return flights
+      setFlightSearch({ ...flightSearch, page: 1 });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (!authMember) {
+      sweetErrorHandling(Messages.error2).then();
+      return;
+    }
+    history.push(`/checkout/${outbound._id}?return=${flight._id}`);
   };
 
   return (
@@ -177,6 +239,18 @@ export default function Flights() {
             </Box>
           </Stack>
 
+          <Stack className={"trip-type-section"}>
+            {(["oneway", "round"] as TripType[]).map((type) => (
+              <button
+                key={type}
+                className={tripType === type ? "pill active" : "pill"}
+                onClick={() => tripTypeHandler(type)}
+              >
+                {type === "oneway" ? "One way" : "Round trip"}
+              </button>
+            ))}
+          </Stack>
+
           <Stack className={"route-filter-section"}>
             <Autocomplete
               options={cities.from}
@@ -200,6 +274,20 @@ export default function Flights() {
               InputLabelProps={{ shrink: true }}
               className={"route-field"}
             />
+            {round && (
+              <TextField
+                label="Return"
+                type="date"
+                value={returnDate}
+                onChange={(e) => {
+                  setOutbound(null);
+                  setReturnDate(e.target.value);
+                }}
+                InputLabelProps={{ shrink: true }}
+                inputProps={{ min: flightSearch.date || undefined }}
+                className={"route-field"}
+              />
+            )}
             <Button variant="outlined" onClick={clearFiltersHandler}>
               Clear
             </Button>
@@ -266,6 +354,30 @@ export default function Flights() {
             </Stack>
 
             <Stack className={"product-wrapper"}>
+              {round && (
+                <Box className={"trip-banner"}>
+                  {!outbound ? (
+                    <span>
+                      <b>Step 1 of 2:</b> choose your departure flight
+                    </span>
+                  ) : (
+                    <>
+                      <span>
+                        <b>Step 2 of 2:</b> choose your return flight ·
+                        departure{" "}
+                        <b>
+                          {outbound.flightNumber} {outbound.flightFrom} →{" "}
+                          {outbound.flightTo}
+                        </b>
+                        , {formatDate(outbound.departureAt)}
+                      </span>
+                      <Button size="small" onClick={() => setOutbound(null)}>
+                        Change
+                      </Button>
+                    </>
+                  )}
+                </Box>
+              )}
               {flights.length !== 0 ? (
                 flights.map((flight: Flight) => {
                   const imagePath = imageUrl(flight.flightImages[0]);
@@ -274,7 +386,7 @@ export default function Flights() {
                     <Stack
                       key={flight._id}
                       className={"product-card"}
-                      onClick={() => chooseFlightHandler(flight._id)}
+                      onClick={() => chooseFlightHandler(flight)}
                     >
                       <Stack
                         className={"product-img"}
@@ -344,7 +456,11 @@ export default function Flights() {
                   );
                 })
               ) : (
-                <Box className={"no-data"}>Flights are not available!</Box>
+                <Box className={"no-data"}>
+                  {choosingReturn
+                    ? "No return flights after your departure. Try another return date!"
+                    : "Flights are not available!"}
+                </Box>
               )}
             </Stack>
           </Stack>
