@@ -3,6 +3,9 @@ import { Box } from "@mui/material";
 import { Booking, Ticket } from "../../../lib/types/booking";
 import { Passenger } from "../../../lib/types/passenger";
 import { BookingStatus } from "../../../lib/enums/booking.enum";
+import { Link } from "react-router-dom";
+import useCountdown from "../../hooks/useCountdown";
+import { findOption } from "../../../lib/payment";
 import { Flight } from "../../../lib/types/flight";
 import { imageUrl } from "../../../lib/config";
 import { formatDate, formatTime } from "../../../lib/time";
@@ -17,6 +20,10 @@ export default function BookingCard(props: BookingCardProps) {
 
   const unpaid =
     booking.bookingStatus === BookingStatus.PAUSE && booking.paymentDeadline;
+  const countdown = useCountdown(unpaid ? booking.paymentDeadline : undefined);
+  const paid =
+    booking.bookingStatus === BookingStatus.PROCESS ||
+    booking.bookingStatus === BookingStatus.FINISH;
 
   return (
     <Box className="order-main-box">
@@ -24,9 +31,20 @@ export default function BookingCard(props: BookingCardProps) {
         <span>
           Booking code <strong>{booking.bookingCode ?? "-"}</strong>
         </span>
+        {paid && (
+          <span className="paid-info">
+            Paid
+            {booking.paymentMethod
+              ? ` with ${findOption(booking.paymentMethod).label}`
+              : ""}{" "}
+            · <Link to={`/payment/${booking._id}`}>e-tickets</Link>
+          </span>
+        )}
         {unpaid && (
           <span className="pay-deadline">
-            Pay before {formatTime(booking.paymentDeadline as string)} (KST)
+            {countdown.over
+              ? "Payment time is over"
+              : `Pay within ${countdown.text}`}
           </span>
         )}
       </Box>

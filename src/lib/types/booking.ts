@@ -1,6 +1,7 @@
 import { BookingStatus } from "../enums/booking.enum";
 import { Flight } from "./flight";
 import { Passenger, PassengerInput } from "./passenger";
+import { PaymentMethod } from "../enums/payment.enum";
 
 export interface TicketInput {
   itemQuantity: number;
@@ -34,6 +35,10 @@ export interface Booking {
   contactEmail?: string;
   contactPhone?: string;
   paymentDeadline?: string; // unpaid booking is cancelled after this time
+  paymentMethod?: PaymentMethod;
+  paidAt?: string;
+  refundAmount?: number; // money back after a cancel
+  cancelledAt?: string;
   memberId: string;
   createdAt: Date;
   updatedAt: Date;
@@ -46,6 +51,11 @@ export interface BookingInquiry {
   page: number;
   limit: number;
   bookingStatus: BookingStatus;
+}
+
+export interface PaymentInput {
+  bookingId: string;
+  paymentMethod: PaymentMethod; // card numbers are never sent
 }
 
 export interface BookingUpdateInput {

@@ -10,6 +10,8 @@ export const FREE_FEE_AMOUNT = 100;
 export const MAX_TICKETS = 9;
 export const TIME_ZONE = "Asia/Seoul";
 export const PAYMENT_MINUTES = 30; // the backend cancels unpaid bookings after this time
+export const FULL_REFUND_HOURS = 24; // cancel earlier => all ticket money back
+export const LATE_REFUND_RATE = 0.5; // cancel later => half of the ticket money back
 
 export const NATIONALITIES = [
   "Uzbekistan",

@@ -7,6 +7,7 @@ import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
 import CheckoutPage from "./screens/checkoutPage";
 import SavedPage from "./screens/savedPage";
+import PaymentPage from "./screens/paymentPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -103,6 +104,9 @@ function App() {
         </Route>
         <Route path="/checkout/:flightId">
           <CheckoutPage />
+        </Route>
+        <Route path="/payment/:bookingId">
+          <PaymentPage />
         </Route>
         <Route path="/saved">
           <SavedPage />

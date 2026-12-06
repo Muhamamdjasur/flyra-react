@@ -213,3 +213,13 @@
   text-align: right;
   color: #4a5cf7;
 }
+
+.order-page .paid-info {
+  font-weight: 600;
+  color: #16a34a;
+}
+
+.order-page .paid-info a {
+  color: #4a5cf7;
+  text-decoration: underline;
+}

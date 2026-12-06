@@ -3,7 +3,6 @@ import { Box, Container, Stack } from "@mui/material";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
-import CreditCardIcon from "@mui/icons-material/CreditCard";
 import { TabContext } from "@mui/lab";
 import { useDispatch } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
@@ -11,7 +10,11 @@ import { Redirect } from "react-router-dom";
 import PausedBookings from "./PausedBookings";
 import ProcessBookings from "./ProcessBookings";
 import FinishedBookings from "./FinishedBookings";
-import { setFinishedBookings, setPausedBookings, setProcessBookings } from "./slice";
+import {
+  setFinishedBookings,
+  setPausedBookings,
+  setProcessBookings,
+} from "./slice";
 import { Booking, BookingInquiry } from "../../../lib/types/booking";
 import { BookingStatus } from "../../../lib/enums/booking.enum";
 import BookingService from "../../services/BookingService";
@@ -46,7 +49,10 @@ export default function BookingsPage() {
       .catch((err) => console.log(err));
 
     booking
-      .getMyBookings({ ...bookingInquiry, bookingStatus: BookingStatus.PROCESS })
+      .getMyBookings({
+        ...bookingInquiry,
+        bookingStatus: BookingStatus.PROCESS,
+      })
       .then((data) => setProcessBookings(data))
       .catch((err) => console.log(err));
 
@@ -73,7 +79,11 @@ export default function BookingsPage() {
             <TabContext value={value}>
               <Box className="order-nav-frame">
                 <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-                  <Tabs value={value} onChange={handleChange} className="table_list">
+                  <Tabs
+                    value={value}
+                    onChange={handleChange}
+                    className="table_list"
+                  >
                     <Tab label="UNPAID" value="1" />
                     <Tab label="PAID" value="2" />
                     <Tab label="COMPLETED" value="3" />
@@ -103,33 +113,23 @@ export default function BookingsPage() {
                     alt=""
                   />
                   <div className="order-user-icon-box">
-                    <img src="/icons/user-badge.svg" className="order-user-prof-img" alt="" />
+                    <img
+                      src="/icons/user-badge.svg"
+                      className="order-user-prof-img"
+                      alt=""
+                    />
                   </div>
                 </div>
               </Box>
               <span className="order-user-name">{authMember.memberNick}</span>
-              <span className="order-user-prof">{authMember.memberPoints} points</span>
+              <span className="order-user-prof">
+                {authMember.memberPoints} points
+              </span>
               <Box className="liner"></Box>
               <Box className="order-user-adress">
                 <LocationOnIcon />
                 <span>{authMember.memberAddress || "no address"}</span>
               </Box>
-            </Box>
-
-            {/* PAYMENT (demo only: nothing is sent) */}
-            <Box className="payment-box">
-              <Box className="payment-title">
-                <CreditCardIcon /> Demo payment
-              </Box>
-              <input type="text" placeholder="Card number" disabled />
-              <div className="payment-row">
-                <input type="text" placeholder="MM / YY" disabled />
-                <input type="text" placeholder="CVV" disabled />
-              </div>
-              <input type="text" placeholder="Card holder" disabled />
-              <p className="payment-note">
-                This is a study project: "Payment" only changes the booking status.
-              </p>
             </Box>
           </Stack>
         </Stack>

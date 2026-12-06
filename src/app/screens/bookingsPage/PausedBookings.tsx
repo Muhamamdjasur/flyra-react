@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import { TabPanel } from "@mui/lab";
 import { useSelector } from "react-redux";
 import { createSelector } from "reselect";
+import { useHistory } from "react-router-dom";
 import { retrievePausedBookings } from "./selector";
 import { Booking } from "../../../lib/types/booking";
 import { BookingStatus } from "../../../lib/enums/booking.enum";
@@ -24,6 +25,7 @@ export default function PausedBookings(props: PausedBookingsProps) {
   const { setValue } = props;
   const { pausedBookings } = useSelector(pausedBookingsRetriever);
   const updateBooking = useBookingUpdate(setValue);
+  const history = useHistory();
 
   return (
     <TabPanel value={"1"}>
@@ -35,7 +37,12 @@ export default function PausedBookings(props: PausedBookingsProps) {
               color="primary"
               className="cancel-button"
               onClick={() =>
-                updateBooking(booking._id, BookingStatus.DELETE, "Do you want to cancel the booking?", "1")
+                updateBooking(
+                  booking._id,
+                  BookingStatus.DELETE,
+                  "Do you want to cancel the booking?",
+                  "1"
+                )
               }
             >
               Cancel
@@ -44,9 +51,7 @@ export default function PausedBookings(props: PausedBookingsProps) {
               variant="contained"
               color="secondary"
               className="pay-button"
-              onClick={() =>
-                updateBooking(booking._id, BookingStatus.PROCESS, "Do you want to proceed with the payment?", "2")
-              }
+              onClick={() => history.push(`/payment/${booking._id}`)}
             >
               Payment
             </Button>

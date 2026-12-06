@@ -6,12 +6,6 @@ import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import FlightLandIcon from "@mui/icons-material/FlightLand";
 import LuggageIcon from "@mui/icons-material/Luggage";
 import AirlineSeatReclineNormalIcon from "@mui/icons-material/AirlineSeatReclineNormal";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Navigation, Thumbs } from "swiper";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/navigation";
-import "swiper/css/thumbs";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
@@ -83,22 +77,11 @@ export default function ChosenFlight() {
       <Box className={"title"}>Flight Detail</Box>
       <Container className={"product-container"}>
         <Stack className={"chosen-product-slider"}>
-          <Swiper
-            loop={chosenFlight.flightImages.length > 1}
-            spaceBetween={10}
-            navigation={true}
-            modules={[FreeMode, Navigation, Thumbs]}
-            className="swiper-area"
-          >
-            {chosenFlight.flightImages.map((ele: string, index: number) => {
-              const imagePath = imageUrl(ele);
-              return (
-                <SwiperSlide key={index}>
-                  <img className="slider-image" src={imagePath} alt="" />
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
+          <img
+            className="slider-image"
+            src={imageUrl(chosenFlight.flightImages[0])}
+            alt={`${chosenFlight.flightFrom} - ${chosenFlight.flightTo}`}
+          />
         </Stack>
         <Stack className={"chosen-product-info"}>
           <Box className={"info-box"}>

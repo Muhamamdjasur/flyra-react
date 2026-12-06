@@ -5,6 +5,7 @@ import {
   BookingInput,
   BookingInquiry,
   BookingUpdateInput,
+  PaymentInput,
 } from "../../lib/types/booking";
 
 class BookingService {
@@ -38,6 +39,31 @@ class BookingService {
       return result.data;
     } catch (err) {
       console.log("Error, getMyBookings:", err);
+      throw err;
+    }
+  }
+
+  public async getBooking(bookingId: string): Promise<Booking> {
+    try {
+      const url = `${this.path}/booking/${bookingId}`;
+      const result = await axios.get(url, { withCredentials: true });
+
+      return result.data;
+    } catch (err) {
+      console.log("Error, getBooking:", err);
+      throw err;
+    }
+  }
+
+  public async payBooking(input: PaymentInput): Promise<Booking> {
+    try {
+      const url = `${this.path}/booking/pay`;
+      const result = await axios.post(url, input, { withCredentials: true });
+      console.log("payBooking:", result);
+
+      return result.data;
+    } catch (err) {
+      console.log("Error, payBooking:", err);
       throw err;
     }
   }

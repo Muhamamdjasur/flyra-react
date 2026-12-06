@@ -11,8 +11,8 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import { Link, Redirect, useHistory, useParams } from "react-router-dom";
-import Swal from "sweetalert2";
 import PassengerForm from "./PassengerForm";
+import CheckoutSteps from "../../components/checkout/CheckoutSteps";
 import { Flight } from "../../../lib/types/flight";
 import { FlightCollection } from "../../../lib/enums/flight.enum";
 import { PassengerInput, emptyPassenger } from "../../../lib/types/passenger";
@@ -142,12 +142,8 @@ export default function CheckoutPage() {
       const result = await booking.createBooking(input);
 
       setBookingBuilder(new Date());
-      await Swal.fire({
-        icon: "success",
-        title: `Booking code: ${result.bookingCode}`,
-        text: `Please pay within ${PAYMENT_MINUTES} minutes, then the seats are released.`,
-      });
-      history.push("/bookings");
+      // step 2: payment (seats are held for PAYMENT_MINUTES)
+      history.push(`/payment/${result._id}`);
     } catch (err) {
       console.log(err);
       sweetErrorHandling(err).then();
@@ -159,6 +155,7 @@ export default function CheckoutPage() {
   return (
     <div className={"checkout-page"}>
       <Container>
+        <CheckoutSteps active={0} />
         <Box className={"checkout-title"}>Passenger details</Box>
         <p className={"checkout-subtitle"}>
           Write the details exactly as in each passenger's passport.
