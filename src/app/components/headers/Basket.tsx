@@ -8,11 +8,16 @@ import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import { useHistory } from "react-router-dom";
 import { CartItem } from "../../../lib/types/search";
-import { FREE_FEE_AMOUNT, MAX_TICKETS, Messages, SERVICE_FEE, imageUrl } from "../../../lib/config";
-import { sweetErrorHandling, sweetTopSmallSuccessAlert } from "../../../lib/sweetAlert";
+import {
+  FREE_FEE_AMOUNT,
+  MAX_TICKETS,
+  Messages,
+  SERVICE_FEE,
+  imageUrl,
+} from "../../../lib/config";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { formatDate, formatTime } from "../../../lib/time";
 import { useGlobals } from "../../hooks/useGlobal";
-import BookingService from "../../services/BookingService";
 
 interface BasketProps {
   cartItems: CartItem[];
@@ -24,7 +29,7 @@ interface BasketProps {
 
 export default function Basket(props: BasketProps) {
   const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = props;
-  const { authMember, setBookingBuilder } = useGlobals();
+  const { authMember } = useGlobals();
   const history = useHistory();
   const itemPrice: number = cartItems.reduce(
     (a: number, c: CartItem) => a + c.quantity * c.price,
@@ -32,7 +37,10 @@ export default function Basket(props: BasketProps) {
   );
   const serviceFee: number = itemPrice < FREE_FEE_AMOUNT ? SERVICE_FEE : 0;
   const totalPrice = itemPrice + serviceFee;
-  const ticketCount = cartItems.reduce((a: number, c: CartItem) => a + c.quantity, 0);
+  const ticketCount = cartItems.reduce(
+    (a: number, c: CartItem) => a + c.quantity,
+    0
+  );
 
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
@@ -45,31 +53,25 @@ export default function Basket(props: BasketProps) {
     setAnchorEl(null);
   };
 
-  const proceedBookingHandler = async () => {
-    try {
-      handleClose();
-      if (!authMember) throw new Error(Messages.error2);
-
-      const booking = new BookingService();
-      await booking.createBooking(cartItems);
-
-      onDeleteAll();
-      await sweetTopSmallSuccessAlert("Booked! Please pay to confirm.", 1500);
-
-      // REFRESH VIA CONTEXT
-      setBookingBuilder(new Date());
-      history.push("/bookings");
-    } catch (err) {
-      console.log(err);
-      sweetErrorHandling(err).then();
+  const proceedBookingHandler = () => {
+    handleClose();
+    if (!authMember) {
+      sweetErrorHandling(Messages.error2).then();
+      return;
     }
+    // passenger details are written on the checkout page
+    history.push("/checkout");
   };
 
   return (
     <Box className={"hover-line"}>
       <IconButton aria-label="cart" onClick={handleClick}>
         <Badge badgeContent={ticketCount} color="secondary">
-          <img src={"/icons/shopping-cart.svg"} alt="cart" className={"cart-icon"} />
+          <img
+            src={"/icons/shopping-cart.svg"}
+            alt="cart"
+            className={"cart-icon"}
+          />
         </Badge>
       </IconButton>
       <Menu
@@ -122,13 +124,17 @@ export default function Basket(props: BasketProps) {
                 return (
                   <Box className={"basket-info-box"} key={item._id}>
                     <div className={"cancel-btn"}>
-                      <CancelIcon color={"primary"} onClick={() => onDelete(item)} />
+                      <CancelIcon
+                        color={"primary"}
+                        onClick={() => onDelete(item)}
+                      />
                     </div>
                     <img src={imagePath} className={"product-img"} alt="" />
                     <Box className={"basket-flight"}>
                       <span className={"product-name"}>{item.name}</span>
                       <span className={"basket-time"}>
-                        {formatDate(item.departureAt)}, {formatTime(item.departureAt)}
+                        {formatDate(item.departureAt)},{" "}
+                        {formatTime(item.departureAt)}
                       </span>
                     </Box>
                     <p className={"product-price"}>
@@ -162,7 +168,7 @@ export default function Basket(props: BasketProps) {
                 variant={"contained"}
                 color={"secondary"}
               >
-                Book
+                Continue
               </Button>
             </Box>
           ) : null}

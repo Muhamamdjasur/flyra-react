@@ -1,4 +1,8 @@
-import { FlightClass, FlightCollection, FlightStatus } from "../enums/flight.enum";
+import {
+  FlightClass,
+  FlightCollection,
+  FlightStatus,
+} from "../enums/flight.enum";
 
 export interface Flight {
   _id: string;

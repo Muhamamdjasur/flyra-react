@@ -5,6 +5,7 @@ import FlightsPage from "./screens/flightsPage";
 import BookingsPage from "./screens/bookingsPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
+import CheckoutPage from "./screens/checkoutPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -89,6 +90,9 @@ function App() {
       <Switch>
         <Route path="/flights">
           <FlightsPage onAdd={onAdd} />
+        </Route>
+        <Route path="/checkout">
+          <CheckoutPage cartItems={cartItems} onDeleteAll={onDeleteAll} />
         </Route>
         <Route path="/bookings">
           <BookingsPage />

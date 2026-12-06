@@ -31,6 +31,7 @@ const useBookingUpdate = (setValue: (input: string) => void) => {
       setAuthMember(await member.getMemberDetail());
     } catch (err) {
       console.log(err);
+      setBookingBuilder(new Date()); // the booking may be cancelled already: refresh the lists
       sweetErrorHandling(err).then();
     }
   };

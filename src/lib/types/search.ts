@@ -5,4 +5,5 @@ export interface CartItem {
   price: number;
   image: string;
   departureAt: string;
+  international?: boolean; // passport must be valid 6 more months
 }

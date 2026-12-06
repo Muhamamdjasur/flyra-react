@@ -62,6 +62,7 @@ export const toCartItem = (flight: Flight): CartItem => ({
   price: flight.flightPrice,
   image: flight.flightImages[0],
   departureAt: flight.departureAt,
+  international: flight.flightCollection === FlightCollection.INTERNATIONAL,
 });
 
 interface FlightsProps {

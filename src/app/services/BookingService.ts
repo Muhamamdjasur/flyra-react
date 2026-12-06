@@ -2,11 +2,10 @@ import axios from "axios";
 import { serverApi } from "../../lib/config";
 import {
   Booking,
+  BookingInput,
   BookingInquiry,
   BookingUpdateInput,
-  TicketInput,
 } from "../../lib/types/booking";
-import { CartItem } from "../../lib/types/search";
 
 class BookingService {
   private readonly path: string;
@@ -15,18 +14,11 @@ class BookingService {
     this.path = serverApi;
   }
 
-  public async createBooking(input: CartItem[]): Promise<Booking> {
+  public async createBooking(input: BookingInput): Promise<Booking> {
     try {
       // price is not sent: the backend reads it from the database
-      const tickets: TicketInput[] = input.map((cartItem: CartItem) => {
-        return {
-          itemQuantity: cartItem.quantity,
-          flightId: cartItem._id,
-        };
-      });
-
       const url = `${this.path}/booking/create`;
-      const result = await axios.post(url, tickets, { withCredentials: true });
+      const result = await axios.post(url, input, { withCredentials: true });
       console.log("createBooking:", result);
 
       return result.data;

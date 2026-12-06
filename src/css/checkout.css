@@ -1,0 +1,127 @@
+/** CHECKOUT **/
+.checkout-page {
+  padding: 50px 0 100px;
+}
+
+.checkout-title {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.checkout-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.checkout-frame {
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.checkout-left {
+  flex: 1;
+  min-width: 0;
+  gap: 24px;
+}
+
+.checkout-flight,
+.summary-box {
+  padding: 26px;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: var(--card-shadow);
+}
+
+.flight-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.flight-head img {
+  width: 72px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: #e5e7eb;
+}
+
+.flight-head-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.flight-head-info span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.passenger-form {
+  padding-top: 20px;
+}
+
+.passenger-title {
+  margin-bottom: 14px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.passenger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.passenger-grid .MuiOutlinedInput-root {
+  border-radius: 14px;
+}
+
+.checkout-right {
+  position: sticky;
+  top: 20px;
+  width: 340px;
+  flex-shrink: 0;
+}
+
+.contact-subtitle {
+  margin: -6px 0 20px;
+}
+
+.summary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.summary-total {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.checkout-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.checkout-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 60px 0;
+}
