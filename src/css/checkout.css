@@ -61,6 +61,26 @@
   color: var(--muted);
 }
 
+.passenger-count {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+.passenger-count span {
+  margin-right: 4px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.passenger-count strong {
+  min-width: 18px;
+  text-align: center;
+}
+
 .passenger-form {
   padding-top: 20px;
 }

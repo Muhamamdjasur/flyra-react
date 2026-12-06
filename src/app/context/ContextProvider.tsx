@@ -13,10 +13,18 @@ const ContextProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
       : null
   );
   const [bookingBuilder, setBookingBuilder] = useState<Date>(new Date());
+  const [likedIds, setLikedIds] = useState<string[]>([]);
 
   return (
     <GlobalContext.Provider
-      value={{ authMember, setAuthMember, bookingBuilder, setBookingBuilder }}
+      value={{
+        authMember,
+        setAuthMember,
+        bookingBuilder,
+        setBookingBuilder,
+        likedIds,
+        setLikedIds,
+      }}
     >
       {children}
     </GlobalContext.Provider>

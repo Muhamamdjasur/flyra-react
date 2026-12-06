@@ -1,11 +1,15 @@
 export const faq = [
   {
     question: "How do I book a flight?",
-    answer: "Choose flights, add them to the basket and press Book. Then pay it on the Bookings page.",
+    answer: "Open a flight and press Book now. Write the passport details of every passenger, then pay on the Bookings page within 30 minutes.",
   },
   {
     question: "How many tickets can I buy?",
-    answer: "Up to 9 tickets for one flight in one booking.",
+    answer: "Up to 9 passengers for one flight in one booking.",
+  },
+  {
+    question: "How can I save a flight for later?",
+    answer: "Tap the heart on a flight. Your saved flights are on the heart page in the menu.",
   },
   {
     question: "Is there a service fee?",

@@ -1,18 +1,20 @@
 import React from "react";
-import { Box, Button, ListItemIcon, Menu, MenuItem, Stack } from "@mui/material";
+import {
+  Box,
+  Button,
+  ListItemIcon,
+  Menu,
+  MenuItem,
+  Stack,
+} from "@mui/material";
 import { Logout } from "@mui/icons-material";
 import { NavLink } from "react-router-dom";
-import Basket from "./Basket";
-import { CartItem } from "../../../lib/types/search";
+import Badge from "@mui/material/Badge";
+import FavoriteBorderIcon from "@mui/icons-material/FavoriteBorder";
 import { serverApi } from "../../../lib/config";
 import { useGlobals } from "../../hooks/useGlobal";
 
 export interface NavbarProps {
-  cartItems: CartItem[];
-  onAdd: (item: CartItem) => void;
-  onRemove: (item: CartItem) => void;
-  onDelete: (item: CartItem) => void;
-  onDeleteAll: () => void;
   setSignupOpen: (isOpen: boolean) => void;
   setLoginOpen: (isOpen: boolean) => void;
   handleLogoutClick: (e: React.MouseEvent<HTMLElement>) => void;
@@ -23,18 +25,13 @@ export interface NavbarProps {
 
 export default function NavMenu(props: NavbarProps) {
   const {
-    cartItems,
-    onAdd,
-    onRemove,
-    onDelete,
-    onDeleteAll,
     setLoginOpen,
     handleLogoutClick,
     anchorEl,
     handleCloseLogout,
     handleLogoutRequest,
   } = props;
-  const { authMember } = useGlobals();
+  const { authMember, likedIds } = useGlobals();
 
   return (
     <Stack className="menu">
@@ -74,13 +71,20 @@ export default function NavMenu(props: NavbarProps) {
             Help
           </NavLink>
         </Box>
-        <Basket
-          cartItems={cartItems}
-          onAdd={onAdd}
-          onRemove={onRemove}
-          onDelete={onDelete}
-          onDeleteAll={onDeleteAll}
-        />
+        {authMember ? (
+          <Box className={"hover-line"}>
+            <NavLink
+              to="/saved"
+              className={"saved-link"}
+              activeClassName={"underline"}
+              aria-label="saved flights"
+            >
+              <Badge badgeContent={likedIds.length} color="secondary">
+                <FavoriteBorderIcon />
+              </Badge>
+            </NavLink>
+          </Box>
+        ) : null}
         {!authMember ? (
           <Box>
             <Button

@@ -6,13 +6,14 @@ import BookingsPage from "./screens/bookingsPage";
 import UserPage from "./screens/userPage";
 import HelpPage from "./screens/helpPage";
 import CheckoutPage from "./screens/checkoutPage";
+import SavedPage from "./screens/savedPage";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
-import useBasket from "./hooks/useBasket";
 import { useGlobals } from "./hooks/useGlobal";
 import MemberService from "./services/MemberService";
+import FlightService from "./services/FlightService";
 import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
 import { Messages } from "../lib/config";
 import "../css/app.css";
@@ -21,8 +22,7 @@ import "../css/footer.css";
 
 function App() {
   const location = useLocation();
-  const { authMember, setAuthMember } = useGlobals();
-  const { cartItems, onAdd, onRemove, onDelete, onDeleteAll } = useBasket();
+  const { authMember, setAuthMember, setLikedIds } = useGlobals();
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
@@ -43,6 +43,21 @@ function App() {
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  /** saved flights of the member (for the hearts) **/
+  useEffect(() => {
+    localStorage.removeItem("cartData"); // the old basket is not used anymore
+    if (!authMember) {
+      setLikedIds([]);
+      return;
+    }
+    const flight = new FlightService();
+    flight
+      .getLikedFlights()
+      .then((data) => setLikedIds(data.map((ele) => ele._id)))
+      .catch((err) => console.log(err));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authMember?._id]);
 
   /** HANDLERS **/
   const handleSignupClose = () => setSignupOpen(false);
@@ -66,11 +81,6 @@ function App() {
   };
 
   const navbarProps = {
-    cartItems,
-    onAdd,
-    onRemove,
-    onDelete,
-    onDeleteAll,
     setSignupOpen,
     setLoginOpen,
     anchorEl,
@@ -89,10 +99,13 @@ function App() {
 
       <Switch>
         <Route path="/flights">
-          <FlightsPage onAdd={onAdd} />
+          <FlightsPage />
         </Route>
-        <Route path="/checkout">
-          <CheckoutPage cartItems={cartItems} onDeleteAll={onDeleteAll} />
+        <Route path="/checkout/:flightId">
+          <CheckoutPage />
+        </Route>
+        <Route path="/saved">
+          <SavedPage />
         </Route>
         <Route path="/bookings">
           <BookingsPage />

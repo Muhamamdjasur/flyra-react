@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Box, Button, Container, Stack } from "@mui/material";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
+import FavoriteIcon from "@mui/icons-material/Favorite";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
 import FlightLandIcon from "@mui/icons-material/FlightLand";
 import LuggageIcon from "@mui/icons-material/Luggage";
@@ -14,18 +15,19 @@ import "swiper/css/thumbs";
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
-import { useParams } from "react-router-dom";
+import { useHistory, useParams } from "react-router-dom";
 import Divider from "../../components/divider";
 import { setAgency, setChosenFlight } from "./slice";
 import { retrieveAgency, retrieveChosenFlight } from "./selector";
 import { Flight } from "../../../lib/types/flight";
 import { Member } from "../../../lib/types/member";
-import { CartItem } from "../../../lib/types/search";
+import LikeButton from "../../components/like/LikeButton";
+import { useGlobals } from "../../hooks/useGlobal";
+import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import FlightService from "../../services/FlightService";
 import MemberService from "../../services/MemberService";
-import { imageUrl } from "../../../lib/config";
+import { imageUrl, Messages } from "../../../lib/config";
 import { formatDate, formatDuration, formatTime } from "../../../lib/time";
-import { toCartItem } from "./Flights";
 
 /** REDUX SLICE & SELECTOR **/
 const actionDispatch = (dispatch: Dispatch) => ({
@@ -40,12 +42,9 @@ const agencyRetriever = createSelector(retrieveAgency, (agency) => ({
   agency,
 }));
 
-interface ChosenFlightProps {
-  onAdd: (item: CartItem) => void;
-}
-
-export default function ChosenFlight(props: ChosenFlightProps) {
-  const { onAdd } = props;
+export default function ChosenFlight() {
+  const history = useHistory();
+  const { authMember } = useGlobals();
   const { flightId } = useParams<{ flightId: string }>();
   const { setAgency, setChosenFlight } = actionDispatch(useDispatch());
   const { chosenFlight } = useSelector(chosenFlightRetriever);
@@ -66,6 +65,15 @@ export default function ChosenFlight(props: ChosenFlightProps) {
       .catch((err) => console.log(err));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flightId]);
+
+  /** HANDLERS **/
+  const bookHandler = () => {
+    if (!authMember) {
+      sweetErrorHandling(Messages.error2).then();
+      return;
+    }
+    history.push(`/checkout/${flightId}`);
+  };
 
   if (!chosenFlight) return <Box className={"no-data"}>Loading flight...</Box>;
   const soldOut = chosenFlight.flightLeftSeats === 0;
@@ -102,7 +110,8 @@ export default function ChosenFlight(props: ChosenFlightProps) {
               {chosenFlight.flightClass}
             </span>
             <span className={"resto-name"}>
-              Sold by {agency?.memberNick ?? "Flyra"} {agency?.memberPhone ?? ""}
+              Sold by {agency?.memberNick ?? "Flyra"}{" "}
+              {agency?.memberPhone ?? ""}
             </span>
 
             <Box className={"time-box"}>
@@ -113,7 +122,10 @@ export default function ChosenFlight(props: ChosenFlightProps) {
                 <span>{chosenFlight.flightFrom}</span>
               </div>
               <div className={"duration"}>
-                {formatDuration(chosenFlight.departureAt, chosenFlight.arrivalAt)}
+                {formatDuration(
+                  chosenFlight.departureAt,
+                  chosenFlight.arrivalAt
+                )}
               </div>
               <div>
                 <FlightLandIcon />
@@ -130,15 +142,25 @@ export default function ChosenFlight(props: ChosenFlightProps) {
               </div>
               <div className={"product-view"}>
                 <AirlineSeatReclineNormalIcon sx={{ mr: "6px" }} />
-                <span>{soldOut ? "Sold out" : `${chosenFlight.flightLeftSeats} seats left`}</span>
+                <span>
+                  {soldOut
+                    ? "Sold out"
+                    : `${chosenFlight.flightLeftSeats} seats left`}
+                </span>
               </div>
               <div className={"product-view"}>
                 <RemoveRedEyeIcon sx={{ mr: "6px" }} />
                 <span>{chosenFlight.flightViews}</span>
               </div>
+              <div className={"product-view"}>
+                <FavoriteIcon sx={{ mr: "6px" }} />
+                <span>{chosenFlight.flightLikes ?? 0}</span>
+              </div>
             </Box>
             <p className={"product-desc"}>
-              {chosenFlight.flightDesc ? chosenFlight.flightDesc : "No description"}
+              {chosenFlight.flightDesc
+                ? chosenFlight.flightDesc
+                : "No description"}
             </p>
             <Divider height="1" width="100%" bg="#d9d9d9" />
             <div className={"product-price"}>
@@ -151,13 +173,14 @@ export default function ChosenFlight(props: ChosenFlightProps) {
                 variant="contained"
                 color="secondary"
                 disabled={soldOut}
-                onClick={(e) => {
-                  onAdd(toCartItem(chosenFlight));
-                  e.stopPropagation();
-                }}
+                onClick={bookHandler}
               >
-                Add To Basket
+                {soldOut ? "Sold out" : "Book now"}
               </Button>
+              <LikeButton
+                flightId={chosenFlight._id}
+                onLiked={(result) => setChosenFlight(result)}
+              />
             </div>
           </Box>
         </Stack>

@@ -109,13 +109,12 @@
   right: 10px;
 }
 
-.flights .shop-btn img {
-  width: 22px;
-  filter: invert(1);
+.flights .shop-btn.like-btn {
+  background: #ffffff;
 }
 
-.flights .shop-btn.Mui-disabled {
-  opacity: 0.4;
+.flights .shop-btn.like-btn.liked {
+  color: #e11d48;
 }
 
 .flights .view-btn {
@@ -273,9 +272,20 @@
   margin-top: 10px;
 }
 
-.chosen-product .button-box button {
-  width: 100%;
+.chosen-product .button-box {
+  display: flex;
+  gap: 12px;
+}
+
+.chosen-product .button-box button:first-child {
+  flex: 1;
   height: 50px;
+}
+
+.chosen-product .button-box .like-btn {
+  width: 50px;
+  height: 50px;
+  background: var(--soft);
 }
 
 .flights .category-title {

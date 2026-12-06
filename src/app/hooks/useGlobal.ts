@@ -6,6 +6,8 @@ interface GlobalInterface {
   setAuthMember: (member: Member | null) => void;
   bookingBuilder: Date;
   setBookingBuilder: (input: Date) => void;
+  likedIds: string[]; // saved flights of the member
+  setLikedIds: (ids: string[]) => void;
 }
 
 export const GlobalContext = createContext<GlobalInterface | undefined>(

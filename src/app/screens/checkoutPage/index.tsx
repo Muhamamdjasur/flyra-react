@@ -1,32 +1,41 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Container, Stack, TextField } from "@mui/material";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import {
+  Box,
+  Button,
+  Container,
+  IconButton,
+  Stack,
+  TextField,
+} from "@mui/material";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
-import { Link, Redirect, useHistory } from "react-router-dom";
+import { Link, Redirect, useHistory, useParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import PassengerForm from "./PassengerForm";
-import { CartItem } from "../../../lib/types/search";
+import { Flight } from "../../../lib/types/flight";
+import { FlightCollection } from "../../../lib/enums/flight.enum";
 import { PassengerInput, emptyPassenger } from "../../../lib/types/passenger";
 import { BookingInput } from "../../../lib/types/booking";
 import {
   FREE_FEE_AMOUNT,
   imageUrl,
+  MAX_TICKETS,
   Messages,
   PAYMENT_MINUTES,
   SERVICE_FEE,
 } from "../../../lib/config";
-import { formatDate, formatTime } from "../../../lib/time";
+import {
+  formatDate,
+  formatDuration,
+  formatTime,
+  isDeparted,
+} from "../../../lib/time";
 import { sweetErrorHandling } from "../../../lib/sweetAlert";
 import { useGlobals } from "../../hooks/useGlobal";
 import BookingService from "../../services/BookingService";
+import FlightService from "../../services/FlightService";
 import "../../../css/checkout.css";
-
-interface CheckoutPageProps {
-  cartItems: CartItem[];
-  onDeleteAll: () => void;
-}
-
-type PassengerMap = Record<string, PassengerInput[]>;
 
 /** same rules as the backend, so most mistakes are shown before sending **/
 const checkPassenger = (passenger: PassengerInput): string | null => {
@@ -44,89 +53,94 @@ const checkPassenger = (passenger: PassengerInput): string | null => {
   return null;
 };
 
-export default function CheckoutPage(props: CheckoutPageProps) {
-  const { cartItems, onDeleteAll } = props;
+export default function CheckoutPage() {
+  const { flightId } = useParams<{ flightId: string }>();
   const { authMember, setBookingBuilder } = useGlobals();
   const history = useHistory();
-  const [passengers, setPassengers] = useState<PassengerMap>({});
+  const [flight, setFlight] = useState<Flight | null>(null);
+  const [notFound, setNotFound] = useState<boolean>(false);
+  const [passengers, setPassengers] = useState<PassengerInput[]>([
+    emptyPassenger(),
+  ]);
   const [contactEmail, setContactEmail] = useState<string>("");
   const [contactPhone, setContactPhone] = useState<string>(
     authMember?.memberPhone ?? ""
   );
   const [loading, setLoading] = useState<boolean>(false);
 
-  /** one form for every ticket: keep what was written when the quantity changes **/
   useEffect(() => {
-    setPassengers((prev) => {
-      const next: PassengerMap = {};
-      cartItems.forEach((item: CartItem) => {
-        const old = prev[item._id] ?? [];
-        next[item._id] = Array.from(
-          { length: item.quantity },
-          (_, i) => old[i] ?? emptyPassenger()
-        );
-      });
-      return next;
-    });
-  }, [cartItems]);
+    const service = new FlightService();
+    service
+      .getFlight(flightId)
+      .then((data) => setFlight(data))
+      .catch(() => setNotFound(true));
+  }, [flightId]);
 
   if (!authMember) return <Redirect to="/" />;
 
-  const itemPrice = cartItems.reduce(
-    (a: number, c: CartItem) => a + c.quantity * c.price,
-    0
-  );
-  const serviceFee = itemPrice < FREE_FEE_AMOUNT ? SERVICE_FEE : 0;
-  const first = cartItems[0];
+  if (notFound)
+    return (
+      <div className={"checkout-page"}>
+        <Container className={"checkout-empty"}>
+          <Box className={"category-title"}>This flight is not available</Box>
+          <Link to="/flights">
+            <Button variant="contained" color="secondary">
+              Find flights
+            </Button>
+          </Link>
+        </Container>
+      </div>
+    );
+
+  if (!flight) return <Box className={"no-data"}>Loading flight...</Box>;
+
+  const maxPassengers = Math.min(MAX_TICKETS, flight.flightLeftSeats);
+  const bookable = maxPassengers > 0 && !isDeparted(flight.departureAt);
+  const ticketsPrice = flight.flightPrice * passengers.length;
+  const serviceFee = ticketsPrice < FREE_FEE_AMOUNT ? SERVICE_FEE : 0;
+  const international =
+    flight.flightCollection === FlightCollection.INTERNATIONAL;
 
   /** HANDLERS **/
-  const changePassenger = (
-    flightId: string,
-    index: number,
-    passenger: PassengerInput
-  ) => {
-    setPassengers((prev) => ({
-      ...prev,
-      [flightId]: prev[flightId].map((ele, i) =>
-        i === index ? passenger : ele
-      ),
-    }));
+  const passengerCountHandler = (count: number) => {
+    if (count < 1 || count > maxPassengers) return;
+    // keep what was written, add or remove forms at the end
+    setPassengers((prev) =>
+      Array.from({ length: count }, (_, i) => prev[i] ?? emptyPassenger())
+    );
   };
 
-  /** the same people often fly all flights of the trip **/
-  const copyFromFirstHandler = (flightId: string) => {
-    setPassengers((prev) => ({
-      ...prev,
-      [flightId]: prev[first._id].map((ele) => ({ ...ele })),
-    }));
+  const changePassenger = (index: number, passenger: PassengerInput) => {
+    setPassengers((prev) =>
+      prev.map((ele, i) => (i === index ? passenger : ele))
+    );
   };
 
   const bookHandler = async () => {
     try {
       if (!contactEmail.trim() || !contactPhone.trim())
         throw new Error(Messages.error3);
-      for (const item of cartItems) {
-        for (const passenger of passengers[item._id] ?? []) {
-          const problem = checkPassenger(passenger);
-          if (problem) throw new Error(`${item.name}: ${problem}`);
-        }
-      }
+      passengers.forEach((passenger, index) => {
+        const problem = checkPassenger(passenger);
+        if (problem) throw new Error(`Passenger ${index + 1}: ${problem}`);
+      });
 
       const input: BookingInput = {
         contactEmail: contactEmail,
         contactPhone: contactPhone,
-        items: cartItems.map((item: CartItem) => ({
-          flightId: item._id,
-          itemQuantity: item.quantity,
-          passengers: passengers[item._id],
-        })),
+        items: [
+          {
+            flightId: flight._id,
+            itemQuantity: passengers.length,
+            passengers: passengers,
+          },
+        ],
       };
 
       setLoading(true);
       const booking = new BookingService();
       const result = await booking.createBooking(input);
 
-      onDeleteAll();
       setBookingBuilder(new Date());
       await Swal.fire({
         icon: "success",
@@ -142,20 +156,6 @@ export default function CheckoutPage(props: CheckoutPageProps) {
     }
   };
 
-  if (cartItems.length === 0)
-    return (
-      <div className={"checkout-page"}>
-        <Container className={"checkout-empty"}>
-          <Box className={"category-title"}>Your basket is empty</Box>
-          <Link to="/flights">
-            <Button variant="contained" color="secondary">
-              Find flights
-            </Button>
-          </Link>
-        </Container>
-      </div>
-    );
-
   return (
     <div className={"checkout-page"}>
       <Container>
@@ -163,50 +163,62 @@ export default function CheckoutPage(props: CheckoutPageProps) {
         <p className={"checkout-subtitle"}>
           Write the details exactly as in each passenger's passport.
         </p>
-        <Stack direction="row" alignItems="flex-start" className={"checkout-frame"}>
+        <Stack
+          direction="row"
+          alignItems="flex-start"
+          className={"checkout-frame"}
+        >
           {/* LEFT SIDE */}
           <Stack className={"checkout-left"}>
-            {cartItems.map((item: CartItem, number: number) => {
-              const canCopy = number > 0 && first.quantity === item.quantity;
-              return (
-                <Box key={item._id} className={"checkout-flight"}>
-                  <Box className={"flight-head"}>
-                    <img src={imageUrl(item.image)} alt="" />
-                    <Box className={"flight-head-info"}>
-                      <strong>{item.name}</strong>
-                      <span>
-                        {formatDate(item.departureAt)},{" "}
-                        {formatTime(item.departureAt)} · {item.quantity}{" "}
-                        {item.quantity === 1 ? "passenger" : "passengers"}
-                        {item.international
-                          ? " · passport valid 6 months after the flight"
-                          : ""}
-                      </span>
-                    </Box>
-                    {canCopy && (
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        startIcon={<ContentCopyIcon />}
-                        onClick={() => copyFromFirstHandler(item._id)}
-                      >
-                        Same as flight 1
-                      </Button>
-                    )}
-                  </Box>
-                  {(passengers[item._id] ?? []).map((passenger, index) => (
-                    <PassengerForm
-                      key={index}
-                      index={index}
-                      passenger={passenger}
-                      onChange={(value) =>
-                        changePassenger(item._id, index, value)
-                      }
-                    />
-                  ))}
+            <Box className={"checkout-flight"}>
+              <Box className={"flight-head"}>
+                <img src={imageUrl(flight.flightImages[0])} alt="" />
+                <Box className={"flight-head-info"}>
+                  <strong>
+                    {flight.flightNumber} {flight.flightFrom} →{" "}
+                    {flight.flightTo}
+                  </strong>
+                  <span>
+                    {formatDate(flight.departureAt)},{" "}
+                    {formatTime(flight.departureAt)} –{" "}
+                    {formatTime(flight.arrivalAt)} (
+                    {formatDuration(flight.departureAt, flight.arrivalAt)}) ·{" "}
+                    {flight.flightClass}
+                    {international
+                      ? " · passport valid 6 months after the flight"
+                      : ""}
+                  </span>
                 </Box>
-              );
-            })}
+                <Box className={"passenger-count"}>
+                  <span>Passengers</span>
+                  <IconButton
+                    size="small"
+                    aria-label="less passengers"
+                    disabled={passengers.length <= 1}
+                    onClick={() => passengerCountHandler(passengers.length - 1)}
+                  >
+                    <RemoveIcon fontSize="small" />
+                  </IconButton>
+                  <strong>{passengers.length}</strong>
+                  <IconButton
+                    size="small"
+                    aria-label="more passengers"
+                    disabled={passengers.length >= maxPassengers}
+                    onClick={() => passengerCountHandler(passengers.length + 1)}
+                  >
+                    <AddIcon fontSize="small" />
+                  </IconButton>
+                </Box>
+              </Box>
+              {passengers.map((passenger, index) => (
+                <PassengerForm
+                  key={index}
+                  index={index}
+                  passenger={passenger}
+                  onChange={(value) => changePassenger(index, value)}
+                />
+              ))}
+            </Box>
 
             <Box className={"checkout-flight"}>
               <Box className={"passenger-title"}>Contact details</Box>
@@ -233,21 +245,25 @@ export default function CheckoutPage(props: CheckoutPageProps) {
           <Stack className={"checkout-right"}>
             <Box className={"summary-box"}>
               <Box className={"passenger-title"}>Summary</Box>
-              {cartItems.map((item: CartItem) => (
-                <Box key={item._id} className={"summary-row"}>
-                  <span>{item.name}</span>
-                  <span>
-                    ${item.price} x {item.quantity}
-                  </span>
-                </Box>
-              ))}
+              <Box className={"summary-row"}>
+                <span>
+                  {flight.flightFrom} → {flight.flightTo}
+                </span>
+                <span>
+                  ${flight.flightPrice} x {passengers.length}
+                </span>
+              </Box>
+              <Box className={"summary-row"}>
+                <span>Baggage</span>
+                <span>{flight.flightBaggage} kg</span>
+              </Box>
               <Box className={"summary-row"}>
                 <span>Service fee</span>
                 <span>${serviceFee}</span>
               </Box>
               <Box className={"summary-row summary-total"}>
                 <span>Total</span>
-                <span>${itemPrice + serviceFee}</span>
+                <span>${ticketsPrice + serviceFee}</span>
               </Box>
               <p className={"checkout-note"}>
                 Seats are held for {PAYMENT_MINUTES} minutes. Pay on the
@@ -258,10 +274,14 @@ export default function CheckoutPage(props: CheckoutPageProps) {
                 color="secondary"
                 size="large"
                 startIcon={<FlightTakeoffIcon />}
-                disabled={loading}
+                disabled={loading || !bookable}
                 onClick={bookHandler}
               >
-                {loading ? "Booking..." : "Book now"}
+                {!bookable
+                  ? "Not available"
+                  : loading
+                  ? "Booking..."
+                  : "Book now"}
               </Button>
             </Box>
           </Stack>

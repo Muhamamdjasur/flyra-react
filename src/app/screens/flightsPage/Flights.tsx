@@ -1,5 +1,12 @@
 import React, { ChangeEvent, useEffect, useState } from "react";
-import { Autocomplete, Box, Button, Container, Stack, TextField } from "@mui/material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  Container,
+  Stack,
+  TextField,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 import FlightTakeoffIcon from "@mui/icons-material/FlightTakeoff";
@@ -20,7 +27,7 @@ import { setFlights } from "./slice";
 import { retrieveFlights } from "./selector";
 import { Flight, FlightCities, FlightInquiry } from "../../../lib/types/flight";
 import { FlightCollection } from "../../../lib/enums/flight.enum";
-import { CartItem } from "../../../lib/types/search";
+import LikeButton from "../../components/like/LikeButton";
 import FlightService from "../../services/FlightService";
 import { imageUrl } from "../../../lib/config";
 import { formatDate, formatDuration, formatTime } from "../../../lib/time";
@@ -50,27 +57,13 @@ const inquiryFromUrl = (search: string): FlightInquiry => {
     flightFrom: query.get("from") ?? "",
     flightTo: query.get("to") ?? "",
     date: query.get("date") ?? "",
-    flightCollection: (query.get("collection") as FlightCollection) || undefined,
+    flightCollection:
+      (query.get("collection") as FlightCollection) || undefined,
     search: "",
   };
 };
 
-export const toCartItem = (flight: Flight): CartItem => ({
-  _id: flight._id,
-  quantity: 1,
-  name: `${flight.flightNumber} ${flight.flightFrom} → ${flight.flightTo}`,
-  price: flight.flightPrice,
-  image: flight.flightImages[0],
-  departureAt: flight.departureAt,
-  international: flight.flightCollection === FlightCollection.INTERNATIONAL,
-});
-
-interface FlightsProps {
-  onAdd: (item: CartItem) => void;
-}
-
-export default function Flights(props: FlightsProps) {
-  const { onAdd } = props;
+export default function Flights() {
   const { setFlights } = actionDispatch(useDispatch());
   const { flights } = useSelector(flightsRetriever);
   const location = useLocation();
@@ -218,7 +211,9 @@ export default function Flights(props: FlightsProps) {
                 <Button
                   key={order.value}
                   variant={"contained"}
-                  color={flightSearch.order === order.value ? "secondary" : "primary"}
+                  color={
+                    flightSearch.order === order.value ? "secondary" : "primary"
+                  }
                   className={"order"}
                   onClick={() => searchOrderHandler(order.value)}
                 >
@@ -233,7 +228,9 @@ export default function Flights(props: FlightsProps) {
               <div className={"category-main"}>
                 <Button
                   variant={"contained"}
-                  color={!flightSearch.flightCollection ? "secondary" : "primary"}
+                  color={
+                    !flightSearch.flightCollection ? "secondary" : "primary"
+                  }
                   onClick={() => searchCollectionHandler(undefined)}
                 >
                   All
@@ -241,11 +238,14 @@ export default function Flights(props: FlightsProps) {
                 <Button
                   variant={"contained"}
                   color={
-                    flightSearch.flightCollection === FlightCollection.INTERNATIONAL
+                    flightSearch.flightCollection ===
+                    FlightCollection.INTERNATIONAL
                       ? "secondary"
                       : "primary"
                   }
-                  onClick={() => searchCollectionHandler(FlightCollection.INTERNATIONAL)}
+                  onClick={() =>
+                    searchCollectionHandler(FlightCollection.INTERNATIONAL)
+                  }
                 >
                   International
                 </Button>
@@ -256,7 +256,9 @@ export default function Flights(props: FlightsProps) {
                       ? "secondary"
                       : "primary"
                   }
-                  onClick={() => searchCollectionHandler(FlightCollection.DOMESTIC)}
+                  onClick={() =>
+                    searchCollectionHandler(FlightCollection.DOMESTIC)
+                  }
                 >
                   Domestic
                 </Button>
@@ -278,21 +280,30 @@ export default function Flights(props: FlightsProps) {
                         className={"product-img"}
                         sx={{ backgroundImage: `url(${imagePath})` }}
                       >
-                        <div className={"flight-badge"}>{flight.flightClass}</div>
-                        <Button
+                        <div className={"flight-badge"}>
+                          {flight.flightClass}
+                        </div>
+                        <LikeButton
+                          flightId={flight._id}
                           className={"shop-btn"}
-                          disabled={soldOut}
-                          onClick={(e) => {
-                            onAdd(toCartItem(flight));
-                            e.stopPropagation();
-                          }}
-                        >
-                          <img src={"/icons/shopping-cart.svg"} alt="add" />
-                        </Button>
+                          onLiked={(result) =>
+                            setFlights(
+                              flights.map((ele) =>
+                                ele._id === result._id ? result : ele
+                              )
+                            )
+                          }
+                        />
                         <Button className={"view-btn"}>
-                          <Badge badgeContent={flight.flightViews} color="secondary">
+                          <Badge
+                            badgeContent={flight.flightViews}
+                            color="secondary"
+                          >
                             <RemoveRedEyeIcon
-                              sx={{ color: flight.flightViews === 0 ? "gray" : "white" }}
+                              sx={{
+                                color:
+                                  flight.flightViews === 0 ? "gray" : "white",
+                              }}
                             />
                           </Badge>
                         </Button>
@@ -304,18 +315,28 @@ export default function Flights(props: FlightsProps) {
                           {flight.flightTo}
                         </div>
                         <div className={"flight-time"}>
-                          {formatDate(flight.departureAt)} · {formatTime(flight.departureAt)} –{" "}
+                          {formatDate(flight.departureAt)} ·{" "}
+                          {formatTime(flight.departureAt)} –{" "}
                           {formatTime(flight.arrivalAt)} (
-                          {formatDuration(flight.departureAt, flight.arrivalAt)})
+                          {formatDuration(flight.departureAt, flight.arrivalAt)}
+                          )
                         </div>
                         <div className={"flight-airline"}>
                           {flight.flightAirline} · {flight.flightNumber}
                         </div>
                         <div className={"flight-bottom"}>
-                          <span className={"flight-price"}>${flight.flightPrice}</span>
-                          <span className={soldOut ? "flight-seats sold-out" : "flight-seats"}>
+                          <span className={"flight-price"}>
+                            ${flight.flightPrice}
+                          </span>
+                          <span
+                            className={
+                              soldOut ? "flight-seats sold-out" : "flight-seats"
+                            }
+                          >
                             <AirlineSeatReclineNormalIcon fontSize="small" />
-                            {soldOut ? "Sold out" : `${flight.flightLeftSeats} seats`}
+                            {soldOut
+                              ? "Sold out"
+                              : `${flight.flightLeftSeats} seats`}
                           </span>
                         </div>
                       </Box>
@@ -338,7 +359,10 @@ export default function Flights(props: FlightsProps) {
               page={flightSearch.page}
               renderItem={(item) => (
                 <PaginationItem
-                  components={{ previous: ArrowBackIcon, next: ArrowForwardIcon }}
+                  components={{
+                    previous: ArrowBackIcon,
+                    next: ArrowForwardIcon,
+                  }}
                   {...item}
                   color={"secondary"}
                 />

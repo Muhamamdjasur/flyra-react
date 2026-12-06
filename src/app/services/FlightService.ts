@@ -47,6 +47,31 @@ class FlightService {
     }
   }
 
+  public async likeFlight(flightId: string): Promise<Flight> {
+    try {
+      const url = `${this.path}/flight/like/${flightId}`;
+      const result = await axios.post(url, {}, { withCredentials: true });
+      console.log("likeFlight:", result);
+
+      return result.data;
+    } catch (err) {
+      console.log("Error, likeFlight:", err);
+      throw err;
+    }
+  }
+
+  public async getLikedFlights(): Promise<Flight[]> {
+    try {
+      const url = `${this.path}/flight/liked`;
+      const result = await axios.get(url, { withCredentials: true });
+
+      return result.data;
+    } catch (err) {
+      console.log("Error, getLikedFlights:", err);
+      throw err;
+    }
+  }
+
   public async getFlight(flightId: string): Promise<Flight> {
     try {
       const url = `${this.path}/flight/${flightId}`;
