@@ -13,6 +13,7 @@ import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
 import { useGlobals } from "./hooks/useGlobal";
+import useIdleLogout from "./hooks/useIdleLogout";
 import MemberService from "./services/MemberService";
 import FlightService from "./services/FlightService";
 import { sweetErrorHandling, sweetTopSuccessAlert } from "../lib/sweetAlert";
@@ -27,6 +28,9 @@ function App() {
   const [signupOpen, setSignupOpen] = useState<boolean>(false);
   const [loginOpen, setLoginOpen] = useState<boolean>(false);
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
+
+  /** logout after a long time without activity **/
+  useIdleLogout(() => setLoginOpen(true));
 
   /** refresh member data (points, image) when the app opens **/
   useEffect(() => {

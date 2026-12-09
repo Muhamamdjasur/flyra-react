@@ -5,6 +5,16 @@ export const imageUrl = (path: string = ""): string =>
   path.startsWith("http") ? path : `${serverApi}/${path}`;
 
 /** the same rules as in the backend **/
+/** LOGIN TIME: no activity for this many minutes => logout (same as the backend) **/
+export const IDLE_MINUTES = 30;
+export const LAST_ACTIVE_KEY = "lastActive";
+
+/** true when the user was away longer than IDLE_MINUTES **/
+export const isIdleExpired = (): boolean => {
+  const lastActive = Number(localStorage.getItem(LAST_ACTIVE_KEY));
+  return !lastActive || Date.now() - lastActive > IDLE_MINUTES * 60 * 1000;
+};
+
 export const SERVICE_FEE = 5;
 export const FREE_FEE_AMOUNT = 100;
 export const MAX_TICKETS = 9;
