@@ -62,15 +62,20 @@ const checkPassenger = (passenger: PassengerInput): string | null => {
 export default function CheckoutPage() {
   const { flightId } = useParams<{ flightId: string }>();
   const location = useLocation();
-  const returnId = new URLSearchParams(location.search).get("return");
+  const query = new URLSearchParams(location.search);
+  const returnId = query.get("return");
+  const wantedPassengers = Math.min(
+    MAX_TICKETS,
+    Math.max(1, Number(query.get("passengers")) || 1)
+  );
   const { authMember, setBookingBuilder } = useGlobals();
   const history = useHistory();
   /** one flight, or two for a round trip: [departure, return] **/
   const [trip, setTrip] = useState<Flight[] | null>(null);
   const [notFound, setNotFound] = useState<boolean>(false);
-  const [passengers, setPassengers] = useState<PassengerInput[]>([
-    emptyPassenger(),
-  ]);
+  const [passengers, setPassengers] = useState<PassengerInput[]>(
+    Array.from({ length: wantedPassengers }, () => emptyPassenger())
+  );
   const [contactEmail, setContactEmail] = useState<string>("");
   const [contactPhone, setContactPhone] = useState<string>(
     authMember?.memberPhone ?? ""
@@ -86,8 +91,16 @@ export default function CheckoutPage() {
         const wrongOrder =
           data.length === 2 &&
           new Date(data[1].departureAt) <= new Date(data[0].arrivalAt);
-        if (wrongOrder) setNotFound(true);
-        else setTrip(data);
+        if (wrongOrder) {
+          setNotFound(true);
+          return;
+        }
+        setTrip(data);
+        // not more passengers than free seats
+        const seats = Math.min(...data.map((ele) => ele.flightLeftSeats));
+        setPassengers((prev) =>
+          prev.length > seats ? prev.slice(0, Math.max(1, seats)) : prev
+        );
       })
       .catch(() => setNotFound(true));
   }, [flightId, returnId]);

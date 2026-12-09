@@ -23,8 +23,10 @@ export interface NavbarProps {
   handleLogoutRequest: () => void;
 }
 
+/** brand | page links | saved, sign in / sign up or avatar **/
 export default function NavMenu(props: NavbarProps) {
   const {
+    setSignupOpen,
     setLoginOpen,
     handleLogoutClick,
     anchorEl,
@@ -41,61 +43,59 @@ export default function NavMenu(props: NavbarProps) {
           <span className="brand-dot">.</span>
         </NavLink>
       </Box>
+
       <Stack className="links">
-        <Box className={"hover-line"}>
-          <NavLink exact to="/" activeClassName={"underline"}>
-            Home
-          </NavLink>
-        </Box>
-        <Box className={"hover-line"}>
-          <NavLink to="/flights" activeClassName={"underline"}>
-            Flights
-          </NavLink>
-        </Box>
+        <NavLink exact to="/" activeClassName={"underline"}>
+          Home
+        </NavLink>
+        <NavLink to="/flights" activeClassName={"underline"}>
+          Flights
+        </NavLink>
         {authMember ? (
-          <Box className={"hover-line"}>
-            <NavLink to="/bookings" activeClassName={"underline"}>
-              Bookings
-            </NavLink>
-          </Box>
+          <NavLink to="/bookings" activeClassName={"underline"}>
+            Bookings
+          </NavLink>
         ) : null}
         {authMember ? (
-          <Box className={"hover-line"}>
-            <NavLink to="/member-page" activeClassName={"underline"}>
-              My Page
-            </NavLink>
-          </Box>
-        ) : null}
-        <Box className={"hover-line"}>
-          <NavLink to="/help" activeClassName={"underline"}>
-            Help
+          <NavLink to="/member-page" activeClassName={"underline"}>
+            My Page
           </NavLink>
-        </Box>
+        ) : null}
+        <NavLink to="/help" activeClassName={"underline"}>
+          Help
+        </NavLink>
+      </Stack>
+
+      <Stack className="actions">
         {authMember ? (
-          <Box className={"hover-line"}>
-            <NavLink
-              to="/saved"
-              className={"saved-link"}
-              activeClassName={"underline"}
-              aria-label="saved flights"
-            >
-              <Badge badgeContent={likedIds.length} color="secondary">
-                <FavoriteBorderIcon />
-              </Badge>
-            </NavLink>
-          </Box>
+          <NavLink
+            to="/saved"
+            className={"saved-link"}
+            activeClassName={"underline"}
+            aria-label="saved flights"
+          >
+            <Badge badgeContent={likedIds.length} color="secondary">
+              <FavoriteBorderIcon />
+            </Badge>
+          </NavLink>
         ) : null}
         {!authMember ? (
-          <Box>
+          <>
             <Button
-              variant="contained"
-              color="secondary"
-              className="login-button"
+              className="signin-button"
               onClick={() => setLoginOpen(true)}
             >
               Sign In
             </Button>
-          </Box>
+            <Button
+              variant="contained"
+              color="secondary"
+              className="login-button"
+              onClick={() => setSignupOpen(true)}
+            >
+              Sign Up
+            </Button>
+          </>
         ) : (
           <img
             className="user-avatar"

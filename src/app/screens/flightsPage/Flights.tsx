@@ -86,6 +86,12 @@ export default function Flights() {
     new URLSearchParams(location.search).get("return") ?? ""
   );
   const [outbound, setOutbound] = useState<Flight | null>(null);
+  /** passengers from the home search: carried to the checkout **/
+  const passengers = Math.max(
+    1,
+    Number(new URLSearchParams(location.search).get("passengers")) || 1
+  );
+  const passengersQuery = passengers > 1 ? `passengers=${passengers}` : "";
   const round = tripType === "round";
   const choosingReturn = round && outbound !== null;
   const [searchText, setSearchText] = useState<string>("");
@@ -179,7 +185,9 @@ export default function Flights() {
 
   const chooseFlightHandler = (flight: Flight) => {
     if (!round) {
-      history.push(`/flights/${flight._id}`);
+      history.push(
+        `/flights/${flight._id}${passengersQuery ? `?${passengersQuery}` : ""}`
+      );
       return;
     }
     if (!outbound) {
@@ -192,7 +200,11 @@ export default function Flights() {
       sweetErrorHandling(Messages.error2).then();
       return;
     }
-    history.push(`/checkout/${outbound._id}?return=${flight._id}`);
+    history.push(
+      `/checkout/${outbound._id}?return=${flight._id}${
+        passengersQuery ? `&${passengersQuery}` : ""
+      }`
+    );
   };
 
   return (

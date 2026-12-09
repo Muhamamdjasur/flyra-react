@@ -9,7 +9,7 @@ import AirlineSeatReclineNormalIcon from "@mui/icons-material/AirlineSeatRecline
 import { useDispatch, useSelector } from "react-redux";
 import { Dispatch } from "@reduxjs/toolkit";
 import { createSelector } from "reselect";
-import { useHistory, useParams } from "react-router-dom";
+import { useHistory, useLocation, useParams } from "react-router-dom";
 import Divider from "../../components/divider";
 import { setAgency, setChosenFlight } from "./slice";
 import { retrieveAgency, retrieveChosenFlight } from "./selector";
@@ -38,6 +38,7 @@ const agencyRetriever = createSelector(retrieveAgency, (agency) => ({
 
 export default function ChosenFlight() {
   const history = useHistory();
+  const location = useLocation();
   const { authMember } = useGlobals();
   const { flightId } = useParams<{ flightId: string }>();
   const { setAgency, setChosenFlight } = actionDispatch(useDispatch());
@@ -66,7 +67,8 @@ export default function ChosenFlight() {
       sweetErrorHandling(Messages.error2).then();
       return;
     }
-    history.push(`/checkout/${flightId}`);
+    // the passenger count from the search goes on to the checkout
+    history.push(`/checkout/${flightId}${location.search}`);
   };
 
   if (!chosenFlight) return <Box className={"no-data"}>Loading flight...</Box>;
